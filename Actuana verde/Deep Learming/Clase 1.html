@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clase Interactiva: Descubriendo la IA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827;
+            color: #e5e7eb;
+        }
+        .slide {
+            display: none;
+            min-height: 80vh;
+        }
+        .slide.active {
+            display: flex;
+        }
+        .card-flip {
+            perspective: 1000px;
+        }
+        .card-flip-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .card-flip.flipped .card-flip-inner {
+            transform: rotateY(180deg);
+        }
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 0.75rem;
+        }
+        .card-back {
+            transform: rotateY(180deg);
+        }
+        .matryoshka-container div {
+            transition: all 0.3s ease-in-out;
+            cursor: pointer;
+        }
+        .matryoshka-container:hover div {
+            opacity: 0.7;
+        }
+        .matryoshka-container div:hover {
+            opacity: 1;
+            transform: scale(1.05);
+            border-color: #3b82f6;
+        }
+        .btn {
+            @apply px-6 py-3 font-semibold rounded-lg shadow-md transition-transform transform hover:scale-105;
+        }
+        .btn-primary {
+            @apply bg-blue-600 text-white hover:bg-blue-700;
+        }
+        .btn-secondary {
+            @apply bg-gray-700 text-gray-200 hover:bg-gray-600;
+        }
+        .quiz-option {
+            @apply bg-gray-800 p-4 rounded-lg cursor-pointer border-2 border-transparent transition-all;
+        }
+        .quiz-option:hover {
+            @apply border-blue-500;
+        }
+        .quiz-option.selected {
+            @apply bg-blue-900/50 border-blue-400;
+        }
+        .quiz-option.correct {
+            @apply bg-green-900/50 border-green-500;
+        }
+        .quiz-option.incorrect {
+            @apply bg-red-900/50 border-red-500;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen p-4">
+
+    <div id="presentation-container" class="w-full max-w-4xl mx-auto">
+
+        <!-- Slide 0: Portada -->
+        <div id="slide-0" class="slide active flex-col items-center justify-center text-center space-y-6">
+            <h1 class="text-4xl md:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">Descubriendo la Inteligencia Artificial</h1>
+            <p class="text-lg md:text-xl text-gray-400">Un viaje interactivo al corazón del Deep Learning.</p>
+            <button onclick="changeSlide(1)" class="btn btn-primary text-xl">¡Comenzar la Clase!</button>
+        </div>
+
+        <!-- Slide 1: IA en tu vida -->
+        <div id="slide-1" class="slide flex-col items-center justify-center text-center">
+            <h2 class="text-3xl font-bold mb-2">La IA ya está en tu vida</h2>
+            <p class="text-gray-400 mb-8">Haz clic en los iconos para descubrirlo.</p>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 w-full">
+                <div class="bg-gray-800 p-6 rounded-xl text-center cursor-pointer transition transform hover:scale-105" onclick="showInfo('info-faceid')">
+                    <svg class="w-16 h-16 mx-auto text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm9-2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    <p class="mt-4 font-semibold">Desbloqueo Facial</p>
+                </div>
+                <div class="bg-gray-800 p-6 rounded-xl text-center cursor-pointer transition transform hover:scale-105" onclick="showInfo('info-voice')">
+                    <svg class="w-16 h-16 mx-auto text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
+                    <p class="mt-4 font-semibold">Asistentes de Voz</p>
+                </div>
+                <div class="bg-gray-800 p-6 rounded-xl text-center cursor-pointer transition transform hover:scale-105" onclick="showInfo('info-netflix')">
+                    <svg class="w-16 h-16 mx-auto text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"></path></svg>
+                    <p class="mt-4 font-semibold">Recomendaciones</p>
+                </div>
+                <div class="bg-gray-800 p-6 rounded-xl text-center cursor-pointer transition transform hover:scale-105" onclick="showInfo('info-translate')">
+                    <svg class="w-16 h-16 mx-auto text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m4 13-4-4M19 17v-2a2 2 0 00-2-2H5a2 2 0 00-2 2v2a2 2 0 002 2h10a2 2 0 002-2z"></path></svg>
+                    <p class="mt-4 font-semibold">Traducción</p>
+                </div>
+            </div>
+            <div id="info-box" class="mt-8 p-4 bg-gray-900 rounded-lg text-center min-h-[60px] flex items-center justify-center w-full">
+                <p id="info-text" class="text-gray-300">Selecciona un elemento para ver cómo funciona la IA.</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: Mapa de la IA -->
+        <div id="slide-2" class="slide flex-col lg:flex-row items-center justify-center">
+            <div class="w-full lg:w-1/2 flex flex-col items-center justify-center p-4">
+                 <h2 class="text-3xl font-bold mb-6 text-center">El Mapa de la Inteligencia Artificial</h2>
+                <div class="matryoshka-container w-full max-w-sm">
+                    <div id="ia-layer" class="bg-gray-800 border-2 border-gray-600 rounded-3xl p-8 flex items-center justify-center" onmouseover="showInfoMapa('ia')">
+                        <p class="font-bold text-xl">Inteligencia Artificial</p>
+                        <div id="ml-layer" class="bg-gray-700 border-2 border-gray-500 rounded-2xl p-8 w-full h-full flex items-center justify-center mt-8" onmouseover="showInfoMapa('ml')">
+                            <p class="font-bold text-lg">Machine Learning</p>
+                             <div id="dl-layer" class="bg-gray-600 border-2 border-gray-400 rounded-xl p-8 w-full h-full flex items-center justify-center mt-8" onmouseover="showInfoMapa('dl')">
+                                <p class="font-bold">Deep Learning</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="w-full lg:w-1/2 p-4 mt-8 lg:mt-0">
+                <div id="map-info-box" class="bg-gray-800 p-6 rounded-xl min-h-[250px] flex flex-col justify-center">
+                    <h3 id="map-info-title" class="text-2xl font-bold text-blue-400">Pasa el ratón sobre el mapa</h3>
+                    <p id="map-info-text" class="mt-2 text-gray-300">Usa el diagrama para entender cómo se relacionan estos conceptos. Es como una muñeca rusa: cada capa está dentro de la anterior.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 3: Pilares de la IA -->
+        <div id="slide-3" class="slide flex-col items-center justify-center text-center">
+            <h2 class="text-3xl font-bold mb-2">Los 3 Pilares de la IA Moderna</h2>
+            <p class="text-gray-400 mb-8">Haz clic en cada tarjeta para darle la vuelta y aprender más.</p>
+            <div class="grid md:grid-cols-3 gap-8 w-full">
+                <div class="card-flip h-64" onclick="this.classList.toggle('flipped')">
+                    <div class="card-flip-inner">
+                        <div class="card-front bg-gray-800 p-6 flex flex-col items-center justify-center">
+                            <svg class="w-20 h-20 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
+                            <h3 class="text-xl font-bold mt-4">Reconocimiento de Voz (ASR)</h3>
+                        </div>
+                        <div class="card-back bg-blue-900 p-6 flex flex-col items-center justify-center text-left">
+                            <h4 class="text-lg font-bold">¿Qué es?</h4>
+                            <p class="text-sm">La tecnología que permite a las máquinas convertir nuestra voz en texto. Es el oído de la IA.</p>
+                            <h4 class="text-lg font-bold mt-4">Ejemplo:</h4>
+                            <p class="text-sm">"Oye Siri, pon una alarma". Tu dispositivo transcribe tu voz para entender la orden.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-flip h-64" onclick="this.classList.toggle('flipped')">
+                    <div class="card-flip-inner">
+                        <div class="card-front bg-gray-800 p-6 flex flex-col items-center justify-center">
+                             <svg class="w-20 h-20 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                            <h3 class="text-xl font-bold mt-4">Lenguaje Natural (NLP)</h3>
+                        </div>
+                        <div class="card-back bg-green-900 p-6 flex flex-col items-center justify-center text-left">
+                           <h4 class="text-lg font-bold">¿Qué es?</h4>
+                           <p class="text-sm">Va más allá de transcribir. Permite a las máquinas entender el significado, la intención y el contexto del lenguaje humano. Es el cerebro lingüístico de la IA.</p>
+                           <h4 class="text-lg font-bold mt-4">Ejemplo:</h4>
+                           <p class="text-sm">Google Translate, que no solo traduce palabras, sino que adapta la gramática y el sentido de la frase.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-flip h-64" onclick="this.classList.toggle('flipped')">
+                    <div class="card-flip-inner">
+                        <div class="card-front bg-gray-800 p-6 flex flex-col items-center justify-center">
+                            <svg class="w-20 h-20 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                            <h3 class="text-xl font-bold mt-4">Visión por Computador (CV)</h3>
+                        </div>
+                         <div class="card-back bg-purple-900 p-6 flex flex-col items-center justify-center text-left">
+                            <h4 class="text-lg font-bold">¿Qué es?</h4>
+                            <p class="text-sm">La capacidad de las máquinas para "ver", interpretar y analizar información de imágenes y vídeos. Son los ojos de la IA.</p>
+                            <h4 class="text-lg font-bold mt-4">Ejemplo:</h4>
+                            <p class="text-sm">El reconocimiento facial de tu móvil o los coches autónomos que identifican peatones y señales.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 4: A Jugar -->
+        <div id="slide-4" class="slide flex-col items-center justify-center text-center">
+            <h2 class="text-3xl font-bold mb-2">¡Es Hora de Experimentar!</h2>
+            <p class="text-gray-400 mb-8">El Deep Learning es el motor de todo esto. Ahora, vamos a probarlo.</p>
+            <div class="flex flex-col md:flex-row gap-8 w-full">
+                <div class="w-full md:w-1/2 bg-gray-800 p-8 rounded-xl flex flex-col items-center">
+                    <h3 class="text-2xl font-bold text-teal-400">Misión 1: Entrena tu propia IA</h3>
+                    <p class="my-4 text-gray-300">Sin programar, enseña a tu ordenador a reconocer objetos, sonidos o posturas. ¡Tardarás menos de 5 minutos!</p>
+                    <a href="https://teachablemachine.withgoogle.com/" target="_blank" class="btn bg-teal-600 text-white hover:bg-teal-700">Lanzar Teachable Machine</a>
+                </div>
+                <div class="w-full md:w-1/2 bg-gray-800 p-8 rounded-xl flex flex-col items-center">
+                    <h3 class="text-2xl font-bold text-orange-400">Misión 2: Reta a la IA</h3>
+                    <p class="my-4 text-gray-300">Juega a este experimento donde una red neuronal intentará adivinar lo que estás dibujando en tiempo real.</p>
+                    <a href="https://quickdraw.withgoogle.com/" target="_blank" class="btn bg-orange-500 text-white hover:bg-orange-600">Jugar a Quick, Draw!</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 5: Quiz Rápido -->
+        <div id="slide-5" class="slide flex-col items-center justify-center">
+            <h2 class="text-3xl font-bold mb-4 text-center">Quiz Rápido: ¡Comprueba lo que has aprendido!</h2>
+            <div id="quiz-container" class="w-full space-y-6"></div>
+            <div class="mt-6 text-center">
+                <button id="check-quiz-btn" onclick="checkAnswers()" class="btn btn-primary">Verificar Respuestas</button>
+                <div id="quiz-results" class="mt-4 text-lg font-bold"></div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Debate Final -->
+        <div id="slide-6" class="slide flex-col items-center justify-center text-center">
+            <h2 class="text-3xl font-bold mb-2">Una Herramienta Poderosa</h2>
+            <p class="text-gray-400 mb-8">Como hemos visto, la IA es increíblemente potente. Esto trae consigo grandes oportunidades y también responsabilidades.</p>
+            <div class="w-full bg-gray-800 p-6 rounded-xl text-center">
+                 <p class="italic text-gray-300">"...una herramienta tan poderosa que podía por ejemplo ser usada para fabricar potentes <span class="font-semibold text-red-400">fake news</span>."</p>
+            </div>
+            <h3 class="text-2xl font-bold mt-8 mb-4">Reflexión Final</h3>
+            <p class="text-gray-400">Ahora que has visto cómo funciona, ¿qué ideas se te ocurren?</p>
+            <div class="flex flex-col md:flex-row gap-8 w-full mt-6">
+                <div class="w-full md:w-1/2 bg-green-900/50 p-6 rounded-xl">
+                    <h4 class="text-xl font-bold text-green-300">Usos Positivos ✅</h4>
+                    <p class="mt-2 text-sm">Diagnósticos médicos más rápidos, educación personalizada, soluciones para el cambio climático, arte generativo...</p>
+                </div>
+                <div class="w-full md:w-1/2 bg-red-900/50 p-6 rounded-xl">
+                    <h4 class="text-xl font-bold text-red-300">Riesgos a Considerar ⚠️</h4>
+                    <p class="mt-2 text-sm">Desinformación, sesgos en los algoritmos, privacidad de los datos, impacto en el empleo...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Fin -->
+        <div id="slide-7" class="slide flex-col items-center justify-center text-center space-y-6">
+            <h1 class="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-blue-500">¡Clase Completada!</h1>
+            <p class="text-lg md:text-xl text-gray-400">Has aprendido los conceptos clave y has entrenado tu primera IA.<br>¡El futuro es ahora!</p>
+            <button onclick="changeSlide(0)" class="btn btn-primary">Repetir la Clase</button>
+        </div>
+
+    </div>
+
+    <!-- Navegación -->
+    <div class="fixed bottom-4 flex gap-4">
+        <button onclick="changeSlide(currentSlide - 1)" class="btn btn-secondary">Anterior</button>
+        <div id="progress-bar" class="flex items-center gap-2"></div>
+        <button onclick="changeSlide(currentSlide + 1)" class="btn btn-secondary">Siguiente</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const progressBar = document.getElementById('progress-bar');
+
+        function updateProgressBar() {
+            progressBar.innerHTML = '';
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.className = `w-3 h-3 rounded-full transition-colors ${i === currentSlide ? 'bg-blue-500' : 'bg-gray-600'}`;
+                progressBar.appendChild(dot);
+            }
+        }
+
+        function changeSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            updateProgressBar();
+        }
+        
+        function showInfo(id) {
+            const infoText = document.getElementById('info-text');
+            const texts = {
+                'info-faceid': '<strong>Visión por Computador (CV):</strong> Tu móvil analiza los puntos clave de tu cara y los compara con un modelo guardado para reconocerte.',
+                'info-voice': '<strong>Reconocimiento de Voz (ASR) y Lenguaje Natural (NLP):</strong> El dispositivo primero convierte tu voz en texto (ASR) y luego interpreta el significado de ese texto para actuar (NLP).',
+                'info-netflix': '<strong>Machine Learning (ML):</strong> La plataforma analiza tus gustos y los compara con los de millones de usuarios para predecir qué te gustará ver a continuación.',
+                'info-translate': '<strong>Deep Learning (DL) y NLP:</strong> Redes neuronales complejas analizan millones de textos para aprender patrones lingüísticos y ofrecer traducciones coherentes y naturales.'
+            };
+            infoText.innerHTML = texts[id];
+        }
+
+        function showInfoMapa(layer) {
+            const title = document.getElementById('map-info-title');
+            const text = document.getElementById('map-info-text');
+            const data = {
+                'ia': { 'title': 'Inteligencia Artificial', 'text': 'Es la idea general y el campo de estudio más amplio. El objetivo es crear máquinas que puedan pensar o actuar de forma inteligente, como los humanos.' },
+                'ml': { 'title': 'Machine Learning', 'text': 'Es una rama de la IA. En lugar de darle instrucciones exactas, le damos muchos datos a la máquina y ella aprende a encontrar patrones y tomar decisiones por sí misma.' },
+                'dl': { 'title': 'Deep Learning', 'text': 'Es el motor de la IA moderna. Una técnica de Machine Learning que usa "redes neuronales" con muchas capas para aprender de datos de forma aún más compleja y profunda. ¡Es lo que probaremos hoy!' }
+            };
+            title.textContent = data[layer].title;
+            text.textContent = data[layer].text;
+        }
+
+        // --- Lógica del Quiz ---
+        const quizContainer = document.getElementById('quiz-container');
+        const resultsContainer = document.getElementById('quiz-results');
+        const checkBtn = document.getElementById('check-quiz-btn');
+        let userAnswers = {};
+
+        const quizData = [
+            {
+                question: "1. ¿Cuál de estas afirmaciones describe mejor al Deep Learning?",
+                options: ["Es lo mismo que la Inteligencia Artificial", "Es una técnica de Machine Learning que usa redes neuronales", "Es un programa que solo reconoce imágenes", "Es la teoría sobre robots"],
+                answer: "Es una técnica de Machine Learning que usa redes neuronales"
+            },
+            {
+                question: "2. Desbloquear tu teléfono con la cara es un ejemplo de:",
+                options: ["Procesamiento de Lenguaje Natural (NLP)", "Reconocimiento de Voz (ASR)", "Visión por Computador (CV)", "Un algoritmo simple"],
+                answer: "Visión por Computador (CV)"
+            },
+            {
+                question: "3. La idea principal del Machine Learning es:",
+                options: ["Programar reglas muy estrictas", "Dejar que la máquina aprenda a partir de datos", "Conectar la máquina a internet", "Hacer que la máquina hable"],
+                answer: "Dejar que la máquina aprenda a partir de datos"
+            },
+            {
+                question: "4. ¿Qué tecnología te permite hablar con un asistente como Siri o Alexa?",
+                options: ["Solo Visión por Computador (CV)", "Combinación de ASR y NLP", "Machine Learning clásico", "Solo Deep Learning"],
+                answer: "Combinación de ASR y NLP"
+            },
+            {
+                question: "5. Cuando Netflix te recomienda una película, está usando...",
+                options: ["Una base de datos simple", "Inteligencia humana", "Machine Learning para predecir tus gustos", "Una lista aleatoria de películas"],
+                answer: "Machine Learning para predecir tus gustos"
+            }
+        ];
+
+        function renderQuiz() {
+            quizContainer.innerHTML = '';
+            quizData.forEach((qData, qIndex) => {
+                const questionEl = document.createElement('div');
+                questionEl.className = 'bg-gray-900 p-4 rounded-lg';
+                let optionsHTML = '';
+                qData.options.forEach((option, oIndex) => {
+                    optionsHTML += `<div class="quiz-option mt-2" data-q="${qIndex}" data-o="${oIndex}" onclick="selectAnswer(${qIndex}, ${oIndex})">${option}</div>`;
+                });
+                questionEl.innerHTML = `<p class="font-semibold">${qData.question}</p><div class="space-y-2 mt-2">${optionsHTML}</div>`;
+                quizContainer.appendChild(questionEl);
+            });
+        }
+        
+        function selectAnswer(qIndex, oIndex) {
+             if (checkBtn.disabled) return; // No permitir cambiar si ya se verificó
+            // Deseleccionar otras opciones para la misma pregunta
+            const options = document.querySelectorAll(`.quiz-option[data-q='${qIndex}']`);
+            options.forEach(opt => opt.classList.remove('selected'));
+            // Seleccionar la opción clicada
+            const selectedOption = document.querySelector(`.quiz-option[data-q='${qIndex}'][data-o='${oIndex}']`);
+            selectedOption.classList.add('selected');
+            userAnswers[qIndex] = quizData[qIndex].options[oIndex];
+        }
+        
+        function checkAnswers() {
+            let score = 0;
+            quizData.forEach((qData, qIndex) => {
+                const options = document.querySelectorAll(`.quiz-option[data-q='${qIndex}']`);
+                options.forEach((option, oIndex) => {
+                    const optionText = quizData[qIndex].options[oIndex];
+                    // Si la opción es la respuesta correcta
+                    if (optionText === qData.answer) {
+                        option.classList.add('correct');
+                    }
+                    // Si el usuario seleccionó esta opción y es incorrecta
+                    if (option.classList.contains('selected') && optionText !== qData.answer) {
+                         option.classList.add('incorrect');
+                    }
+                });
+
+                if (userAnswers[qIndex] === qData.answer) {
+                    score++;
+                }
+            });
+            
+            resultsContainer.innerHTML = `Tu puntuación: ${score} de ${quizData.length}`;
+            if(score === quizData.length) {
+                resultsContainer.innerHTML += ' ¡Excelente trabajo! 🚀';
+                resultsContainer.style.color = '#4ade80';
+            } else {
+                 resultsContainer.style.color = '#f87171';
+            }
+            checkBtn.disabled = true;
+            checkBtn.style.opacity = '0.5';
+            checkBtn.textContent = 'Resultados Mostrados';
+        }
+
+
+        // Inicializar
+        changeSlide(0);
+        renderQuiz();
+    </script>
+</body>
+</html>

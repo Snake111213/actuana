@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taller: Tecnología, Justicia y Datos en RD</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Calm Tech (Warm neutrals with muted blue/green accents) -->
+    <!-- Application Structure Plan: A tab-based SPA design was chosen to transform the linear class plan into a user-driven, explorable experience. Navigation allows non-linear access to the four core topics (IA, Datos, Desinformación, Futuro). Each section uses interactive cards to present theory, simulations, and practical labs. This structure enhances engagement and allows users to focus on areas of most interest, which is more effective for a web app than a strict, timed schedule. -->
+    <!-- Visualization & Content Choices: Report Info: Class structure/timing -> Goal: Provide visual overview -> Viz: Donut Chart -> Interaction: Hover tooltips -> Justification: Quickly communicates content balance -> Library: Chart.js (Canvas). Report Info: Ethical/Security Scenarios (Colmado, ARS, WhatsApp, Impuesto Digital) -> Goal: Make abstract concepts tangible -> Presentation: Interactive click-to-reveal cards/hotspots -> Interaction: User clicks on roles, arguments, or 'red flags' to see detailed explanations -> Justification: Fosters active learning and critical thinking over passive reading -> Library/Method: Vanilla JS + Tailwind CSS. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .nav-button {
+            transition: all 0.3s ease;
+        }
+        .nav-button.active {
+            background-color: #2563eb;
+            color: white;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+        .interactive-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            transition: all 0.3s ease;
+        }
+        .simulation-button {
+            transition: background-color 0.3s ease;
+        }
+        .hotspot {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: rgba(239, 68, 68, 0.8);
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid white;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+        .hotspot-tooltip {
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .hotspot:hover .hotspot-tooltip {
+            visibility: visible;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+
+        <header class="text-center mb-8">
+            <h1 class="text-4xl md:text-5xl font-bold text-blue-700">Tu Mundo Digital en RD</h1>
+            <p class="mt-2 text-lg text-gray-600">Un taller interactivo sobre Tecnología, Justicia y Datos</p>
+        </header>
+
+        <section id="intro" class="mb-12 bg-white p-6 rounded-xl shadow-md">
+            <h2 class="text-2xl font-bold text-gray-700 mb-4">¡Bienvenido/a!</h2>
+            <div class="grid md:grid-cols-3 gap-6 items-center">
+                <div class="md:col-span-2">
+                    <p class="mb-4">Esta es una guía interactiva basada en el plan de clase sobre los desafíos y oportunidades del entorno digital en la República Dominicana. Aquí podrás explorar los temas a tu propio ritmo, participar en simulaciones y acceder a herramientas prácticas.</p>
+                    <p class="font-semibold">El objetivo:</p> <p>Que puedas identificar los principales retos de la inteligencia artificial, la desinformación y la protección de datos en nuestro país y aprendas a navegar el mundo digital de forma crítica y segura.</p>
+                </div>
+                <div class="chart-container relative h-64 md:h-full w-full max-w-xs mx-auto">
+                    <canvas id="classStructureChart"></canvas>
+                </div>
+            </div>
+             <div class="mt-8 p-4 bg-blue-50 rounded-lg">
+                <h3 class="font-bold text-blue-800">Actividad Inicial: Tu Huella Digital</h3>
+                <p class="text-sm text-blue-700 mb-2">Busca tu nombre en Google y reflexiona sobre lo que encuentras. ¿Es esa la imagen que quieres proyectar?</p>
+                <div class="flex">
+                    <input id="nameSearchInput" type="text" placeholder="Escribe tu nombre completo" class="w-full p-2 border rounded-l-md focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    <button id="nameSearchButton" class="bg-blue-600 text-white px-4 py-2 rounded-r-md hover:bg-blue-700 font-semibold">Buscar</button>
+                </div>
+            </div>
+        </section>
+
+
+        <nav class="bg-white p-2 rounded-xl shadow-md mb-8 sticky top-4 z-10 flex flex-wrap justify-center gap-2">
+            <button class="nav-button active text-gray-600 font-semibold py-2 px-4 rounded-lg" data-target="ia">🤖 Inteligencia Artificial</button>
+            <button class="nav-button text-gray-600 font-semibold py-2 px-4 rounded-lg" data-target="datos">⚖️ Datos y Justicia Digital</button>
+            <button class="nav-button text-gray-600 font-semibold py-2 px-4 rounded-lg" data-target="desinformacion">📰 Desinformación</button>
+            <button class="nav-button text-gray-600 font-semibold py-2 px-4 rounded-lg" data-target="futuro">🔮 El Futuro Digital y Tú</button>
+        </nav>
+
+        <main id="main-content">
+            <section id="ia" class="content-section active">
+                <div class="p-6 bg-white rounded-xl shadow-md mb-6">
+                    <h2 class="text-3xl font-bold text-blue-700 mb-2">Módulo 1: Inteligencia Artificial (IA) en Nuestro Día a Día</h2>
+                    <p class="text-gray-600">La IA ya no es ciencia ficción, es una realidad que moldea nuestras vidas. En esta sección, exploramos qué es, cómo se manifiesta en la República Dominicana y los dilemas éticos que nos plantea.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="interactive-card bg-white p-6 rounded-xl shadow-sm">
+                        <h3 class="text-xl font-bold mb-3 text-gray-700">Teoría: ¿Qué es la IA y dónde vive en RD?</h3>
+                        <p class="mb-4">La IA son sistemas diseñados para realizar tareas que normalmente requieren inteligencia humana, como aprender, razonar y percibir. En RD, la encuentras en:</p>
+                        <ul class="list-disc list-inside space-y-2 text-gray-600">
+                            <li><span class="font-semibold">Banca:</span> Detección de fraudes en tarjetas del <b class="text-blue-600">Banco Popular</b> o <b class="text-red-600">Banreservas</b>.</li>
+                            <li><span class="font-semibold">Retail:</span> Recomendaciones de productos en <b class="text-orange-500">La Sirena Online</b> o <b class="text-green-600">PedidosYa</b>.</li>
+                            <li><span class="font-semibold">Gobierno:</span> Potencial para análisis de datos en la <b class="text-gray-700">DGII</b> o para optimizar rutas de la <b class="text-yellow-500">OMSA</b>.</li>
+                        </ul>
+                    </div>
+
+                    <div class="interactive-card bg-white p-6 rounded-xl shadow-sm">
+                        <h3 class="text-xl font-bold mb-3 text-gray-700">Laboratorio: Entrena tu propia IA</h3>
+                        <p class="mb-4">¿Quieres ver cómo aprende una IA en tiempo real? Con Teachable Machine de Google, puedes usar tu cámara para entrenar un modelo simple en minutos, sin necesidad de código.</p>
+                        <p class="mb-4">Intenta enseñarle a diferenciar entre tu sonrisa y un rostro serio, o entre tu celular y una taza de café.</p>
+                        <a href="https://teachablemachine.withgoogle.com/" target="_blank" class="inline-block bg-blue-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors">
+                            Ir a Teachable Machine
+                        </a>
+                    </div>
+                </div>
+
+                <div class="mt-6 interactive-card bg-white p-6 rounded-xl shadow-sm">
+                    <h3 class="text-xl font-bold mb-3 text-center text-gray-700">Simulación: El Dilema del Colmado Digital</h3>
+                    <p class="text-center max-w-3xl mx-auto mb-4">El dueño de una app de delivery de colmado usa una IA para fijar precios. El algoritmo detecta que en barrios de menor poder adquisitivo la gente compra más Presidente pequeña después de las 10 PM, y le sube el precio RD$10 justo a esa hora. ¿Es justo? ¿Es ético?</p>
+                    <div class="flex justify-center gap-4 mb-4">
+                        <button class="simulation-button bg-green-200 text-green-800 font-semibold py-2 px-5 rounded-lg hover:bg-green-300" data-sim="ia-justo">Es Justo / Ético</button>
+                        <button class="simulation-button bg-red-200 text-red-800 font-semibold py-2 px-5 rounded-lg hover:bg-red-300" data-sim="ia-injusto">Es Injusto / No Ético</button>
+                    </div>
+                    <div id="ia-justo" class="hidden sim-result p-4 bg-green-50 rounded-lg border-l-4 border-green-400">
+                        <h4 class="font-bold">Argumentos a favor:</h4>
+                        <ul class="list-disc list-inside mt-2">
+                            <li>Es una estrategia de 'precios dinámicos', similar a la de aerolíneas y hoteles.</li>
+                            <li>El mercado se regula por oferta y demanda; la IA solo la optimiza.</li>
+                            <li>La empresa tiene derecho a maximizar sus ganancias.</li>
+                        </ul>
+                    </div>
+                    <div id="ia-injusto" class="hidden sim-result p-4 bg-red-50 rounded-lg border-l-4 border-red-400">
+                        <h4 class="font-bold">Argumentos en contra:</h4>
+                        <ul class="list-disc list-inside mt-2">
+                            <li>Se aprovecha de un sector vulnerable de la población.</li>
+                            <li>El algoritmo podría estar perpetuando o creando sesgos discriminatorios (discriminación por precio).</li>
+                            <li>La falta de transparencia sobre cómo funciona el algoritmo es un problema ético.</li>
+                            <li>Podría necesitarse una regulación para proteger al consumidor.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="datos" class="content-section">
+                <div class="p-6 bg-white rounded-xl shadow-md mb-6">
+                    <h2 class="text-3xl font-bold text-blue-700 mb-2">Módulo 2: El Valor de Nuestros Datos y la Justicia Digital</h2>
+                    <p class="text-gray-600">Cada clic, cada 'me gusta' y cada compra genera datos. En esta sección, descubrirás por qué tus datos son tan valiosos, qué dice la ley dominicana al respecto y cómo proteger tu privacidad.</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                     <div class="interactive-card bg-white p-6 rounded-xl shadow-sm">
+                        <h3 class="text-xl font-bold mb-3 text-gray-700">Teoría: Tus Datos Valen Oro</h3>
+                        <p class="mb-4">La "Economía del Dato" se refiere a cómo se recolecta, usa y monetiza la información personal. En RD, la <b class="text-blue-600">Ley No. 172-13</b> sobre Protección de Datos te otorga derechos ARCO:</p>
+                        <ul class="list-disc list-inside space-y-2 text-gray-600 font-semibold">
+                            <li><span class="text-green-600">A</span>cceso: Saber qué datos tienen de ti.</li>
+                            <li><span class="text-yellow-600">R</span>ectificación: Corregir datos incorrectos.</li>
+                            <li><span class="text-red-600">C</span>ancelación: Borrar tus datos.</li>
+                            <li><span class="text-purple-600">O</span>posición: Negarte a que usen tus datos para ciertos fines.</li>
+                        </ul>
+                    </div>
+                     <div class="interactive-card bg-white p-6 rounded-xl shadow-sm">
+                        <h3 class="text-xl font-bold mb-3 text-gray-700">Laboratorio: Auditoría de Privacidad Express</h3>
+                        <p class="mb-4">Toma el control de tu información. Revisa la configuración de privacidad de tus redes sociales y cuentas de Google. Aquí tienes un checklist rápido:</p>
+                        <ul class="space-y-3">
+                            <li class="flex items-start"><span class="mr-2 text-blue-500">✔️</span> <div><b>Apps de terceros:</b> ¿Qué aplicaciones tienen acceso a tus datos? <a href="https://myaccount.google.com/permissions" target="_blank" class="text-blue-600 hover:underline">Revoca</a> las que no uses.</div></li>
+                            <li class="flex items-start"><span class="mr-2 text-blue-500">✔️</span> <div><b>Historial de ubicaciones:</b> ¿Está activo? ¿Te sientes cómodo con eso? <a href="https://myaccount.google.com/activitycontrols" target="_blank" class="text-blue-600 hover:underline">Revisa y decide</a>.</div></li>
+                            <li class="flex items-start"><span class="mr-2 text-blue-500">✔️</span> <div><b>Visibilidad:</b> En Instagram o Facebook, configura quién puede ver tus publicaciones e información personal.</div></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="mt-6 interactive-card bg-white p-6 rounded-xl shadow-sm">
+                    <h3 class="text-xl font-bold mb-3 text-center text-gray-700">Simulación: Fuga de Datos en la ARS</h3>
+                    <p class="text-center max-w-3xl mx-auto mb-4">Una ARS local sufre un ciberataque y se filtra una base de datos con nombres, cédulas y condiciones médicas de miles de afiliados. La noticia sale en un periódico digital. ¿Qué harías tú?</p>
+                    <div id="ars-role-playing" class="flex flex-wrap justify-center gap-3 mb-4">
+                        <button class="simulation-button bg-gray-200 text-gray-800 font-semibold py-2 px-4 rounded-lg hover:bg-gray-300" data-sim="ars-afiliado">Soy Afiliado/a</button>
+                        <button class="simulation-button bg-gray-200 text-gray-800 font-semibold py-2 px-4 rounded-lg hover:bg-gray-300" data-sim="ars-representante">Soy de la ARS</button>
+                        <button class="simulation-button bg-gray-200 text-gray-800 font-semibold py-2 px-4 rounded-lg hover:bg-gray-300" data-sim="ars-periodista">Soy Periodista</button>
+                    </div>
+                    <div id="ars-afiliado" class="hidden sim-result p-4 bg-blue-50 rounded-lg border-l-4 border-blue-400">
+                        <h4 class="font-bold">Acciones como Afiliado Afectado:</h4>
+                        <ul class="list-disc list-inside mt-2">
+                            <li>Contactar a la ARS para confirmar la fuga y saber qué datos específicos se filtraron.</li>
+                            <li>Exigir saber qué medidas tomarán para proteger mi identidad y mitigar los daños.</li>
+                            <li>Cambiar contraseñas de servicios importantes.</li>
+                            <li>Considerar ejercer mis derechos ARCO, especialmente el de cancelación u oposición.</li>
+                            <li>Consultar con un abogado sobre posibles acciones legales.</li>
+                        </ul>
+                    </div>
+                    <div id="ars-representante" class="hidden sim-result p-4 bg-yellow-50 rounded-lg border-l-4 border-yellow-400">
+                        <h4 class="font-bold">Acciones como Representante de la ARS:</h4>
+                        <ul class="list-disc list-inside mt-2">
+                            <li>Activar el plan de respuesta a incidentes de ciberseguridad.</li>
+                            <li>Comunicar de forma transparente (pero cuidadosa) a los afectados, la prensa y los reguladores.</li>
+                            <li>Contratar expertos para determinar el alcance de la fuga y asegurar los sistemas.</li>
+                            <li>Ofrecer servicios de monitoreo de crédito a los afectados.</li>
+                            <li>Prepararse para posibles demandas y sanciones regulatorias.</li>
+                        </ul>
+                    </div>
+                    <div id="ars-periodista" class="hidden sim-result p-4 bg-purple-50 rounded-lg border-l-4 border-purple-400">
+                        <h4 class="font-bold">Acciones como Periodista:</h4>
+                        <ul class="list-disc list-inside mt-2">
+                            <li>Verificar la autenticidad de la fuga de datos con fuentes confiables.</li>
+                            <li>Investigar el alcance del incidente: ¿cuántos afectados? ¿qué tipo de datos?</li>
+                            <li>Contactar a la ARS para obtener su versión oficial.</li>
+                            <li>Buscar testimonios de afectados y opiniones de expertos en ciberseguridad y derecho.</li>
+                            <li>Informar al público de manera responsable, sin exponer los datos personales filtrados.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="desinformacion" class="content-section">
+                <div class="p-6 bg-white rounded-xl shadow-md mb-6">
+                    <h2 class="text-3xl font-bold text-blue-700 mb-2">Módulo 3: ¡Que no te engañen! Navegando la Desinformación</h2>
+                    <p class="text-gray-600">Las "fake news" o noticias falsas se propagan más rápido que la verdad. En esta sección, aprenderás a identificar las señales de la desinformación y a usar herramientas sencillas para verificar lo que lees y compartes.</p>
+                </div>
+                <div class="grid lg:grid-cols-5 gap-6">
+                    <div class="lg:col-span-3 interactive-card bg-white p-6 rounded-xl shadow-sm">
+                        <h3 class="text-xl font-bold mb-3 text-center text-gray-700">Simulación: Anatomía de una "Fake News"</h3>
+                        <p class="text-center mb-4">Analiza esta imagen de una típica cadena de WhatsApp. Haz clic en los puntos rojos (🔴) para descubrir las "banderas rojas" o señales de alerta.</p>
+                        <div class="relative bg-green-100 p-4 rounded-lg border-2 border-gray-200 max-w-md mx-auto">
+                            <div class="hotspot" style="top: 10px; right: 10px;">
+                                <div class="hotspot-tooltip absolute bottom-full mb-2 w-48 bg-gray-800 text-white text-xs rounded py-1 px-2 text-center right-0 transform translate-x-1/2">
+                                    <b>Petición de difundir:</b> Las noticias falsas a menudo piden explícitamente ser compartidas para aumentar su alcance.
+                                </div>
+                            </div>
+                            <div class="hotspot" style="top: 60px; left: 10px;">
+                                <div class="hotspot-tooltip absolute bottom-full mb-2 w-48 bg-gray-800 text-white text-xs rounded py-1 px-2 text-center left-0 transform -translate-x-1/2">
+                                    <b>Uso excesivo de Emojis:</b> El uso de muchos emojis (🚨‼️🔥) busca generar una reacción emocional inmediata, no informar.
+                                </div>
+                            </div>
+                            <div class="hotspot" style="bottom: 45px; left: 40%;">
+                                 <div class="hotspot-tooltip absolute top-full mt-2 w-48 bg-gray-800 text-white text-xs rounded py-1 px-2 text-center left-1/2 transform -translate-x-1/2">
+                                    <b>Fuente vaga o inexistente:</b> "Me lo mandó un amigo que trabaja en el gobierno" no es una fuente confiable.
+                                </div>
+                            </div>
+                            <div class="hotspot" style="bottom: 10px; right: 10px;">
+                                 <div class="hotspot-tooltip absolute top-full mt-2 w-48 bg-gray-800 text-white text-xs rounded py-1 px-2 text-center right-0 transform translate-x-1/2">
+                                    <b>Errores de ortografía:</b> Los errores gramaticales o de tipeo suelen ser una señal de falta de profesionalismo.
+                                </div>
+                            </div>
+                            <p class="font-bold">🚨‼️ *ATENCION URGENTE* ‼️🚨</p>
+                            <p class="mt-2">Me lo mandó un amigo que trabaja en el gobierno. A partir de mañana habra un nuevo impuesto a las remesas de un 25%!!</p>
+                            <p class="mt-2">Es para pagar la deuda externa que nadie sabe. El gobierno lo tiene oculto para que la gente no proteste.</p>
+                            <p class="mt-2">La única forma de parar esto es que todo el mundo se entere.</p>
+                            <p class="mt-2 font-bold text-red-600">*DIFUNDIR A TODOS TUS CONTACTOS AHORA MISMO!! NO DEJES QUE NOS ENGAÑEN.*</p>
+                        </div>
+                    </div>
+                     <div class="lg:col-span-2 interactive-card bg-white p-6 rounded-xl shadow-sm">
+                        <h3 class="text-xl font-bold mb-3 text-gray-700">Laboratorio: Tu Kit de Verificación</h3>
+                        <p class="mb-4">No compartas a ciegas. Conviértete en un detective digital con estas herramientas:</p>
+                        <ul class="space-y-4">
+                            <li>
+                                <h4 class="font-semibold">1. Búsqueda Inversa de Imágenes</h4>
+                                <p class="text-sm text-gray-600">¿Una foto te parece sospechosa? Arrástrala a Google Images o TinEye para ver dónde y cuándo se publicó por primera vez. A menudo, son imágenes viejas sacadas de contexto.</p>
+                                <a href="https://images.google.com/" target="_blank" class="text-blue-600 text-sm hover:underline">Ir a Google Images</a>
+                            </li>
+                             <li>
+                                <h4 class="font-semibold">2. Busca la Fuente Original</h4>
+                                <p class="text-sm text-gray-600">Si una noticia cita a un medio conocido (Listín Diario, Diario Libre), ve directamente a la página web de ese medio y busca la noticia. Si no está ahí, probablemente es falsa.</p>
+                            </li>
+                            <li>
+                                <h4 class="font-semibold">3. Pregúntate: ¿Por qué lo comparto?</h4>
+                                <p class="text-sm text-gray-600">Antes de dar clic a "enviar", haz una pausa. ¿La noticia te causa mucho enojo o miedo? A menudo, esa es la intención de la desinformación. Verifica antes de compartir.</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="futuro" class="content-section">
+                <div class="p-6 bg-white rounded-xl shadow-md mb-6">
+                    <h2 class="text-3xl font-bold text-blue-700 mb-2">Módulo 4: El Futuro Digital y Tú</h2>
+                    <p class="text-gray-600">El mundo digital no se detiene. Aquí reflexionamos sobre los próximos pasos: cómo se está adaptando la justicia, los nuevos debates económicos y, lo más importante, qué rol jugarás tú en este futuro.</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="interactive-card bg-white p-6 rounded-xl shadow-sm">
+                        <h3 class="text-xl font-bold mb-3 text-gray-700">Teoría: Hacia una Justicia Digital</h3>
+                        <p class="mb-4">La digitalización de la justicia es un proceso en marcha. En RD, esto implica avances en:</p>
+                        <ul class="list-disc list-inside space-y-2 text-gray-600">
+                            <li><b>Firma digital:</b> Para dar validez legal a documentos electrónicos.</li>
+                            <li><b>Audiencias virtuales:</b> Agilizan procesos y reducen costos.</li>
+                            <li><b>Expedientes digitales:</b> Facilitan el acceso y la transparencia.</li>
+                        </ul>
+                        <p class="mt-4 text-sm p-3 bg-gray-100 rounded-lg">El libro "Tribunales Online y la Justicia del Futuro" de Richard Susskind, explora cómo la tecnología puede hacer la justicia más accesible y eficiente para todos, un debate muy relevante para nuestro país.</p>
+                    </div>
+
+                    <div class="interactive-card bg-white p-6 rounded-xl shadow-sm">
+                        <h3 class="text-xl font-bold mb-3 text-gray-700">Laboratorio: Mi Manifiesto Digital</h3>
+                        <p class="mb-4">Basado en todo lo aprendido, es hora de definir tus compromisos como ciudadano/a digital. Este es tu plan de acción personal.</p>
+                        <ul class="space-y-3">
+                            <li class="flex items-start"><input type="checkbox" class="mt-1 mr-2 h-4 w-4"> <div><b>Seré crítico/a:</b> Verificaré la información antes de compartirla.</div></li>
+                            <li class="flex items-start"><input type="checkbox" class="mt-1 mr-2 h-4 w-4"> <div><b>Protegeré mi privacidad:</b> Revisaré los permisos de las apps y mis configuraciones de seguridad regularmente.</div></li>
+                            <li class="flex items-start"><input type="checkbox" class="mt-1 mr-2 h-4 w-4"> <div><b>Conoceré mis derechos:</b> Tendré presente la Ley 172-13 y mis derechos ARCO.</div></li>
+                            <li class="flex items-start"><input type="checkbox" class="mt-1 mr-2 h-4 w-4"> <div><b>Fomentaré debates sanos:</b> Participaré en conversaciones sobre tecnología y ética con respeto.</div></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mt-6 interactive-card bg-white p-6 rounded-xl shadow-sm">
+                    <h3 class="text-xl font-bold mb-3 text-center text-gray-700">Simulación: El Impuesto Digital Dominicano</h3>
+                    <p class="text-center max-w-3xl mx-auto mb-4">El gobierno propone un nuevo "impuesto digital" del 7% a servicios como Netflix, Spotify, Airbnb y DiDi para que las empresas extranjeras contribuyan al fisco local. ¿Apoyas la medida?</p>
+                    <div class="flex justify-center gap-4 mb-4">
+                        <button class="simulation-button bg-green-200 text-green-800 font-semibold py-2 px-5 rounded-lg hover:bg-green-300" data-sim="impuesto-favor">A favor</button>
+                        <button class="simulation-button bg-red-200 text-red-800 font-semibold py-2 px-5 rounded-lg hover:bg-red-300" data-sim="impuesto-contra">En contra</button>
+                    </div>
+                    <div id="impuesto-favor" class="hidden sim-result p-4 bg-green-50 rounded-lg border-l-4 border-green-400">
+                        <h4 class="font-bold">Argumentos a favor:</h4>
+                        <ul class="list-disc list-inside mt-2">
+                            <li>Crea un campo de juego más justo para las empresas locales que sí pagan impuestos.</li>
+                            <li>Genera nuevos ingresos para el Estado que pueden invertirse en salud, educación o infraestructura.</li>
+                            <li>Es una tendencia global; muchos países ya lo han implementado.</li>
+                        </ul>
+                    </div>
+                    <div id="impuesto-contra" class="hidden sim-result p-4 bg-red-50 rounded-lg border-l-4 border-red-400">
+                        <h4 class="font-bold">Argumentos en contra:</h4>
+                        <ul class="list-disc list-inside mt-2">
+                            <li>Las empresas probablemente pasarán el costo del impuesto directamente al consumidor, subiendo los precios.</li>
+                            <li>Podría desincentivar la inversión extranjera en el sector tecnológico del país.</li>
+                            <li>Es difícil de implementar y fiscalizar correctamente.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navButtons = document.querySelectorAll('.nav-button');
+            const contentSections = document.querySelectorAll('.content-section');
+            const mainContent = document.getElementById('main-content');
+
+            const classData = {
+                labels: ['IA en RD', 'Datos y Justicia', 'Desinformación', 'El Futuro Digital', 'Intro y Cierre'],
+                datasets: [{
+                    label: 'Minutos dedicados en el taller',
+                    data: [45, 45, 45, 45, 60],
+                    backgroundColor: [
+                        'rgba(37, 99, 235, 0.8)',
+                        'rgba(234, 179, 8, 0.8)',
+                        'rgba(220, 38, 38, 0.8)',
+                        'rgba(147, 51, 234, 0.8)',
+                        'rgba(107, 114, 128, 0.8)'
+                    ],
+                    borderColor: [
+                        '#ffffff',
+                        '#ffffff',
+                        '#ffffff',
+                        '#ffffff',
+                        '#ffffff'
+                    ],
+                    borderWidth: 2
+                }]
+            };
+
+            const config = {
+                type: 'doughnut',
+                data: classData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: {
+                                    size: 10
+                                }
+                            }
+                        },
+                        title: {
+                            display: true,
+                            text: 'Distribución del Taller (240 min)',
+                            font: {
+                                size: 14,
+                                weight: 'bold'
+                            }
+                        }
+                    }
+                },
+            };
+
+            const classChart = new Chart(
+                document.getElementById('classStructureChart'),
+                config
+            );
+
+            navButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const targetId = button.dataset.target;
+
+                    navButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+
+                    contentSections.forEach(section => {
+                        if (section.id === targetId) {
+                            section.classList.add('active');
+                        } else {
+                            section.classList.remove('active');
+                        }
+                    });
+                });
+            });
+            
+            const simulationButtons = document.querySelectorAll('.simulation-button');
+            simulationButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    const simId = e.target.dataset.sim;
+                    const simResult = document.getElementById(simId);
+
+                    const parentCard = e.target.closest('.interactive-card');
+                    if (parentCard) {
+                        const allResultsInCard = parentCard.querySelectorAll('.sim-result');
+                        allResultsInCard.forEach(res => res.classList.add('hidden'));
+                    }
+
+                    if (simResult) {
+                        simResult.classList.remove('hidden');
+                    }
+                });
+            });
+
+
+            const nameSearchButton = document.getElementById('nameSearchButton');
+            const nameSearchInput = document.getElementById('nameSearchInput');
+
+            const performSearch = () => {
+                const query = nameSearchInput.value.trim();
+                if (query) {
+                    const url = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+                    window.open(url, '_blank');
+                }
+            };
+            
+            nameSearchButton.addEventListener('click', performSearch);
+            nameSearchInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+
+        });
+    </script>
+</body>
+</html>
+

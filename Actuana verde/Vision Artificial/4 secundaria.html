@@ -1,0 +1,747 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso Interactivo de Visión Artificial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals -->
+    <!-- Application Structure Plan: La aplicación está diseñada como una presentación interactiva de 30 diapositivas. Este formato es ideal para un curso estructurado, guiando al usuario a través de los conceptos de manera secuencial y enfocada. La navegación se realiza con botones de "Anterior" y "Siguiente", y un contador de diapositivas mantiene al usuario ubicado. Se intercalan "Laboratorios" interactivos en puntos clave (carga de imágenes, dibujo, filtros, detección facial) para reforzar el aprendizaje teórico con la práctica inmediata. Esta estructura de "slide deck" es superior a una página de scroll largo para este caso de uso, ya que fragmenta la información en partes digeribles y evita la sobrecarga cognitiva, mejorando la retención del conocimiento. -->
+    <!-- Visualization & Content Choices: 1. Definición de conceptos -> Informar -> Texto conciso, listas y diagramas simples (HTML/CSS) -> Sin interacción -> Presentación clara de la teoría. 2. Laboratorio de Carga/Análisis de Imagen -> Explorar -> Canvas interactivo con inspector de píxeles -> El usuario explora las propiedades de la imagen con el ratón -> Hace tangibles los conceptos de matriz, píxeles y canales de color. 3. Laboratorio de Dibujo -> Crear -> Canvas con herramientas de dibujo -> El usuario crea formas -> Enseña de forma práctica la manipulación de la matriz de la imagen y los eventos de la GUI. 4. Laboratorio de Filtros -> Experimentar/Comparar -> Paneles de antes/después con botones y un histograma (Chart.js) -> El usuario aplica filtros y ve los cambios visuales y en los datos (histograma) -> Conecta la teoría de los filtros con sus efectos prácticos. 5. Laboratorio de Detección de Caras -> Identificar -> Simulación en Canvas -> El usuario activa la detección -> Muestra una aplicación de alto nivel de la IA de forma impactante y motivadora. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF6;
+            color: #3C3633;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+        main {
+            flex-grow: 1;
+            position: relative;
+        }
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s ease-in-out;
+            overflow-y: auto;
+        }
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .slide-content {
+            max-width: 1200px;
+            width: 100%;
+        }
+        .btn {
+            background-color: #74512D;
+            color: #FFFFFF;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            transition: background-color 0.3s;
+            cursor: pointer;
+        }
+        .btn:hover:not(:disabled) {
+            background-color: #A0764D;
+        }
+        .btn:disabled {
+            background-color: #a19a96;
+            cursor: not-allowed;
+        }
+        .btn-secondary {
+            background-color: #E0E0E0;
+            color: #3C3633;
+        }
+        .btn-secondary:hover {
+            background-color: #C7C7C7;
+        }
+        .slide-title {
+            color: #74512D;
+            font-weight: 700;
+            font-size: 2.25rem;
+            margin-bottom: 1.5rem;
+        }
+        .lab-canvas {
+            border: 2px dashed #A0764D;
+            border-radius: 0.5rem;
+            background-color: #fff;
+        }
+        .code-block {
+            background-color: #3C3633;
+            color: #FDFBF6;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-family: monospace;
+            white-space: pre-wrap;
+            text-align: left;
+        }
+        .answer-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 1rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            transition: all 0.2s;
+        }
+        .answer-btn:hover:not(.answered) {
+            border-color: #A0764D;
+            background-color: #fdf6f0;
+        }
+        .answer-btn.correct {
+            background-color: #d1fae5;
+            border-color: #10b981;
+            color: #065f46;
+        }
+        .answer-btn.incorrect {
+            background-color: #fee2e2;
+            border-color: #ef4444;
+            color: #991b1b;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <main>
+        <div id="slide-container">
+            <!-- Slide 1: Title -->
+            <div class="slide active">
+                <div class="slide-content text-center">
+                    <h1 class="text-6xl font-bold text-[#74512D] mb-4">Visión Artificial</h1>
+                    <p class="text-2xl text-gray-600">Modulo 1 </p>
+                    <p class="mt-8">Instructor: Laury Emmanuel Jaquez</p>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="slide">
+                <div class="slide-content text-center">
+                    <h2 class="slide-title">1.1 ¿Qué es la Visión Artificial?</h2>
+                    <p class="text-lg max-w-4xl mx-auto">Es un campo de la inteligencia artificial que entrena a los ordenadores para interpretar y comprender el mundo visual. El objetivo es automatizar tareas que el sistema visual humano puede hacer. El proceso generalmente sigue tres pasos: <strong>adquisición</strong> de la imagen, <strong>procesamiento</strong> para mejorarla o segmentarla, y <strong>análisis</strong> para extraer información útil.</p>
+                    <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                        <div class="bg-white p-4 rounded-lg shadow"><span class="text-4xl">🚗</span><p class="font-semibold mt-2">Coches Autónomos</p><p class="text-sm">Identifican señales, peatones y otros vehículos.</p></div>
+                        <div class="bg-white p-4 rounded-lg shadow"><span class="text-4xl">🩺</span><p class="font-semibold mt-2">Diagnóstico Médico</p><p class="text-sm">Analizan radiografías o resonancias para detectar anomalías.</p></div>
+                        <div class="bg-white p-4 rounded-lg shadow"><span class="text-4xl">🤖</span><p class="font-semibold mt-2">Robótica Industrial</p><p class="text-sm">Guían a los robots para inspeccionar productos o ensamblar piezas.</p></div>
+                    </div>
+                </div>
+            </div>
+            <!-- Slide 3 -->
+            <div class="slide">
+                 <div class="slide-content">
+                    <h2 class="slide-title text-center">1.2 ¿Qué es OpenCV?</h2>
+                    <p class="text-lg text-center max-w-3xl mx-auto mb-6">OpenCV (Open Source Computer Vision Library) es una biblioteca de programación de código abierto con miles de algoritmos optimizados. Proporciona las herramientas para realizar tareas de visión artificial de forma eficiente, desde el procesamiento básico de imágenes (filtros, transformaciones) hasta algoritmos avanzados de machine learning para detección y reconocimiento.</p>
+                     <div class="code-block max-w-md mx-auto">
+# Así de simple es empezar a usarla en Python
+import cv2
+import numpy as np
+
+print(f"Versión de OpenCV: {cv2.__version__}")
+                    </div>
+                </div>
+            </div>
+            <!-- Slide 4 -->
+            <div class="slide">
+                 <div class="slide-content">
+                    <h2 class="slide-title text-center">1.3 ¿Qué es Python?</h2>
+                    <p class="text-lg text-center max-w-3xl mx-auto mb-6">Python es un lenguaje de programación de alto nivel conocido por su sintaxis clara y legible. Es la opción preferida para la inteligencia artificial porque actúa como un "pegamento" que une bibliotecas de alto rendimiento (escritas en C/C++ como OpenCV) con una sintaxis fácil de usar. Su enorme comunidad y bibliotecas como NumPy (para cálculo numérico) lo hacen el ecosistema perfecto para la visión por computador.</p>
+                </div>
+            </div>
+            
+            <!-- NEW SLIDES START HERE -->
+            <!-- Slide 5 -->
+             <div class="slide">
+                <div class="slide-content text-center">
+                    <h2 class="slide-title">Anexo: Preparación del Entorno</h2>
+                    <p class="text-lg max-w-3xl mx-auto">Antes de poder escribir código, necesitamos preparar nuestro entorno de desarrollo. Seguiremos los pasos para instalar Python y las bibliotecas necesarias de forma limpia y ordenada.</p>
+                </div>
+            </div>
+            <!-- Slide 6 -->
+            <div class="slide">
+                <div class="slide-content">
+                    <h2 class="slide-title text-center">Paso 1: Instalar Python</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <p class="mb-4">Visita el sitio web oficial <a href="https://www.python.org" target="_blank" class="text-[#74512D] font-semibold underline">python.org</a> y descarga la última versión estable.</p>
+                            <p class="mb-4">Durante la instalación en Windows, es <strong>muy importante</strong> marcar la casilla <strong>"Add python.exe to PATH"</strong>. Esto te permitirá ejecutar Python desde cualquier terminal de comandos.</p>
+                             <div class="text-center p-4 border rounded-lg bg-white shadow-sm">
+                                
+                            </div>
+                        </div>
+                        <div class="text-center">
+                             <p class="text-lg">Una vez instalado, tendrás acceso a:</p>
+                             <ul class="list-disc list-inside text-left mt-4 bg-white p-4 rounded-lg shadow">
+                                <li>El intérprete de Python.</li>
+                                <li>El gestor de paquetes <strong>pip</strong>.</li>
+                                <li>El entorno de desarrollo simple <strong>IDLE</strong>.</li>
+                             </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Slide 7 -->
+            <div class="slide">
+                <div class="slide-content">
+                    <h2 class="slide-title text-center">Paso 2: Verificar la Instalación</h2>
+                    <p class="text-lg text-center max-w-3xl mx-auto mb-8">Abre una terminal o símbolo del sistema (CMD, PowerShell, o Terminal) y escribe los siguientes comandos para asegurarte de que Python y pip se han instalado correctamente. Deberías ver sus números de versión.</p>
+                    <div class="space-y-4">
+                        <p class="font-semibold">Verificar Python:</p>
+                        <div class="code-block">python --version</div>
+                        <p class="font-semibold">Verificar pip:</p>
+                        <div class="code-block">pip --version</div>
+                    </div>
+                </div>
+            </div>
+            <!-- Slide 8 -->
+            <div class="slide">
+                <div class="slide-content">
+                    <h2 class="slide-title text-center">Paso 3: Crear un Entorno Virtual</h2>
+                    <p class="text-lg text-center max-w-3xl mx-auto mb-4">Es una buena práctica crear un "entorno virtual" para cada proyecto. Esto aísla las bibliotecas que instales y evita conflictos entre proyectos.</p>
+                    <div class="code-block">
+# 1. Navega a la carpeta de tu proyecto
+cd mi_proyecto_cv
+
+# 2. Crea el entorno virtual (se creará una carpeta 'venv')
+python -m venv venv
+
+# 3. Actívalo (el comando cambia según tu S.O.)
+# En Windows:
+venv\Scripts\activate
+# En Mac/Linux:
+source venv/bin/activate
+                    </div>
+                     <p class="text-center mt-4 text-sm text-gray-600">Verás `(venv)` al principio de la línea de tu terminal si está activo.</p>
+                </div>
+            </div>
+            <!-- NEW SLIDES END HERE -->
+            
+            <!-- Slide 9 (Old slide 5) -->
+            <div class="slide">
+                <div class="slide-content">
+                    <h2 class="slide-title text-center">Paso 4: Instalar OpenCV y NumPy</h2>
+                    <p class="text-lg text-center max-w-3xl mx-auto mb-8">Con tu entorno virtual activo, ahora puedes instalar las bibliotecas necesarias. Pip las descargará e instalará únicamente dentro de este entorno.</p>
+                    <div class="code-block">pip install opencv-python numpy</div>
+                </div>
+            </div>
+            <!-- Slide 10 -->
+            <div class="slide">
+                <div class="slide-content">
+                    <h2 class="slide-title text-center">3.1 Laboratorio 1: Cargar una Imagen</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <p class="mb-4">El primer paso es siempre cargar una imagen en nuestro programa. La función `cv2.imread()` lee un archivo de imagen y lo convierte en una matriz NumPy que podemos manipular.</p>
+                            <div class="code-block">import cv2
+import numpy as np
+
+# Cargar imagen
+imagen = cv2.imread('mi_foto.jpg')
+
+# Mostrar imagen (simulado aquí)
+# cv2.imshow('Ventana', imagen)
+# cv2.waitKey(0)</div>
+                        </div>
+                        <div class="text-center">
+                            <canvas id="lab1Canvas" width="500" height="375" class="lab-canvas mx-auto"></canvas>
+                            <p class="text-sm mt-2">Imagen de ejemplo cargada en el lienzo.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Slide 11 -->
+            <div class="slide">
+                <div class="slide-content">
+                    <h2 class="slide-title text-center">3.2 Características de una Imagen</h2>
+                     <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                        <div class="text-center">
+                             <img src="https://placehold.co/500x375/8D99AE/FFF?text=500x375" class="mx-auto rounded-lg shadow-lg" alt="placeholder image"/>
+                        </div>
+                        <div>
+                            <p class="mb-4">Una vez cargada, podemos acceder a sus propiedades a través del atributo `.shape`. Este nos devuelve una tupla con el alto, el ancho y el número de canales de color.</p>
+                            <div class="code-block">alto, ancho, canales = imagen.shape
+print(f'Alto: {alto}px')
+print(f'Ancho: {ancho}px')
+print(f'Canales: {canales}')</div>
+                             <div class="mt-4 bg-white p-4 rounded-lg shadow">
+                                <p><strong>Para esta imagen:</strong></p>
+                                <p>Alto: 375px, Ancho: 500px, Canales: 3 (Rojo, Verde, Azul)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- ... existing slides ... -->
+            <div class="slide"><div class="slide-content"><h2 class="slide-title text-center">3.3 Creación de una imagen</h2><p class="text-center max-w-3xl mx-auto mb-4">Podemos crear una imagen desde cero generando una matriz NumPy. Por ejemplo, una imagen negra se crea con una matriz llena de ceros.</p><div class="code-block max-w-md mx-auto"># Crea una imagen negra de 300x500 píxeles
+# El 3 indica que tiene 3 canales (R, G, B)
+# 'np.uint8' es el tipo de dato para imágenes
+imagen_negra = np.zeros((300, 500, 3), dtype=np.uint8)</div></div></div>
+            <div class="slide"><div class="slide-content"><h2 class="slide-title text-center">3.4 Modificación del valor de los píxeles</h2><p class="text-center max-w-3xl mx-auto mb-4">Cada píxel es un elemento en la matriz al que podemos acceder por sus coordenadas (primero la fila/alto, luego la columna/ancho) y asignarle un nuevo color. Los colores se definen en formato BGR (Azul, Verde, Rojo) en OpenCV.</p><div class="code-block max-w-lg mx-auto"># Pone el píxel en la coordenada Y=50, X=100 de color rojo
+# Formato BGR: (Azul=0, Verde=0, Rojo=255)
+imagen[50, 100] = (0, 0, 255)</div></div></div>
+            <div class="slide"><div class="slide-content"><h2 class="slide-title text-center">3.5 Almacenamiento de una imagen</h2><p class="text-center max-w-3xl mx-auto mb-4">Después de procesar una imagen, podemos guardarla en un archivo con la función `cv2.imwrite()`. La extensión del nombre del archivo (`.jpg`, `.png`, etc.) determina el formato en que se guardará.</p><div class="code-block max-w-md mx-auto"># Guarda la matriz 'imagen' en un archivo
+cv2.imwrite('mi_imagen_guardada.png', imagen)</div></div></div>
+            <div class="slide"><div class="slide-content text-center"><h2 class="slide-title">4. Funciones de interfaz gráfica de usuario</h2><p>OpenCV no es solo para procesar, también nos permite dibujar formas, escribir texto y crear elementos interactivos como barras de desplazamiento directamente sobre las imágenes, lo cual es muy útil para visualizar resultados.</p></div></div>
+            <div class="slide">
+                <div class="slide-content">
+                    <h2 class="slide-title text-center">4.2-4.4 Laboratorio 2: Dibujando Formas</h2>
+                    <p class="text-center mb-4">La interacción con el ratón es clave para muchas aplicaciones. Aquí puedes seleccionar una herramienta y dibujar en el lienzo para ver cómo se crean las formas a nivel de píxeles.</p>
+                    <div class="flex flex-col md:flex-row gap-8 bg-white p-6 rounded-lg shadow-lg">
+                        <div class="w-full md:w-1/4">
+                             <h3 class="font-bold text-lg text-center mb-4">Herramientas</h3>
+                             <div class="flex flex-col space-y-3">
+                                <button class="btn btn-secondary drawing-tool active" data-tool="line">Línea</button>
+                                <button class="btn btn-secondary drawing-tool" data-tool="rectangle">Rectángulo</button>
+                                <button class="btn btn-secondary drawing-tool" data-tool="circle">Círculo</button>
+                                <div class="pt-4 mt-4 border-t">
+                                    <button id="btnClearDrawing" class="btn w-full">Limpiar</button>
+                                </div>
+                             </div>
+                        </div>
+                        <div class="w-full md:w-3/4">
+                            <canvas id="drawingCanvas" width="600" height="450" class="lab-canvas"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide"><div class="slide-content"><h2 class="slide-title text-center">4.5 Textos</h2><p class="text-center max-w-3xl mx-auto mb-4">Añadir texto es fundamental para etiquetar objetos o mostrar información. Se especifica el texto, la posición, la fuente, el tamaño, el color y el grosor.</p><div class="code-block max-w-2xl mx-auto"># Escribe "Hola Mundo" en la posición (10, 50)
+cv2.putText(imagen, 'Hola Mundo', (10, 50), cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2)</div></div></div>
+            <div class="slide"><div class="slide-content"><h2 class="slide-title text-center">4.6 Barras de desplazamiento</h2><p class="text-center max-w-3xl mx-auto mb-4">Los "trackbars" son controles deslizantes que se pueden añadir a una ventana de OpenCV para permitir al usuario ajustar valores de forma interactiva, por ejemplo, el umbral de un filtro.</p><div class="code-block max-w-xl mx-auto"># Función vacía necesaria para el trackbar
+def nada(x):
+    pass
+
+# Crea un trackbar llamado 'Valor' en 'Ventana'
+# Tendrá un rango de 0 a 255
+cv2.createTrackbar('Valor', 'Ventana', 0, 255, nada)</div></div></div>
+            <div class="slide"><div class="slide-content"><h2 class="slide-title text-center">5. Interacción con el ratón y el teclado</h2><p class="text-center max-w-3xl mx-auto mb-4">Podemos hacer que nuestros programas reaccionen a las acciones del usuario. `cv2.waitKey()` captura las pulsaciones del teclado y `cv2.setMouseCallback()` detecta clics y movimientos del ratón para ejecutar una función específica.</p><div class="code-block max-w-xl mx-auto"># Espera 1 milisegundo por una tecla. Si es 'q', sale.
+if cv2.waitKey(1) & 0xFF == ord('q'):
+    break</div></div></div>
+            <div class="slide"><div class="slide-content"><h2 class="slide-title text-center">6.1-6.2 Recorte de regiones (ROI)</h2><p class="text-center max-w-3xl mx-auto mb-4">Una Región de Interés (ROI) es una parte de la imagen que queremos analizar o manipular por separado. Gracias a NumPy, podemos seleccionarla fácilmente "recortando" la matriz de la imagen.</p><div class="code-block max-w-lg mx-auto"># Selecciona un área desde la fila 100 a la 300
+# y desde la columna 200 a la 400
+roi = imagen[100:300, 200:400]</div></div></div>
+            <div class="slide"><div class="slide-content"><h2 class="slide-title text-center">6.3-6.5 Operaciones de Escalado y Adición</h2><p class="text-center max-w-3xl mx-auto mb-4">Podemos cambiar el tamaño de una imagen con `cv2.resize()` o alterar su brillo. Al sumar un valor a cada píxel con `cv2.add()`, la imagen se vuelve más clara.</p><div class="code-block max-w-lg mx-auto"># Cambia el tamaño de la imagen a 300x300
+img_redimensionada = cv2.resize(imagen, (300, 300))
+
+# Aclara la imagen sumando 50 a cada píxel
+img_aclarada = cv2.add(imagen, np.array([50.0]))</div></div></div>
+            <div class="slide"><div class="slide-content"><h2 class="slide-title text-center">6.6 Operaciones bit a bit</h2><p class="text-center max-w-3xl mx-auto mb-4">Las operaciones lógicas (AND, OR, NOT, XOR) son muy útiles para crear "máscaras", que nos permiten aislar partes de una imagen y aplicarles un procesamiento específico solo a esa región.</p><div class="code-block max-w-2xl mx-auto"># Suponiendo que 'mascara' es una imagen en blanco y negro
+# Esta operación mantendrá los píxeles de 'imagen'
+# solo donde la 'mascara' sea blanca.
+resultado = cv2.bitwise_and(imagen, imagen, mask=mascara)</div></div></div>
+            <div class="slide"><div class="slide-content"><h2 class="slide-title text-center">6.7 Cambio del espacio de color</h2><p class="text-center max-w-3xl mx-auto mb-4">Las imágenes suelen estar en formato BGR. Convertirlas a otros espacios de color es crucial. La escala de grises simplifica el análisis de intensidad, mientras que el espacio HSV es ideal para el seguimiento de objetos por color, ya que aísla el tono del brillo.</p><div class="code-block max-w-lg mx-auto"># Convertir la imagen a escala de grises
+img_gris = cv2.cvtColor(imagen, cv2.COLOR_BGR2GRAY)
+
+# Convertir la imagen a espacio de color HSV
+img_hsv = cv2.cvtColor(imagen, cv2.COLOR_BGR2HSV)</div></div></div>
+            <div class="slide">
+                <div class="slide-content">
+                    <h2 class="slide-title text-center">7. Laboratorio 3: Histogramas</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <p class="mb-4">Un histograma visualiza la distribución de la intensidad de los píxeles en una imagen. Muestra la frecuencia de cada tono, desde el negro puro (0) hasta el blanco puro (255). Es una herramienta esencial para el análisis de imágenes.</p>
+                             <div class="chart-container" style="height: 250px; background-color: white; padding: 1rem; border-radius: 0.5rem;">
+                                <canvas id="histogramChart"></canvas>
+                             </div>
+                        </div>
+                         <div class="text-center">
+                            <canvas id="histogramImage" width="500" height="375" class="lab-canvas mx-auto"></canvas>
+                             <p class="text-sm mt-2">Histograma de la imagen de ejemplo.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="slide"><div class="slide-content"><h2 class="slide-title text-center">8.1 Filtros basados en umbral</h2><p class="text-center max-w-3xl mx-auto mb-4">El umbral (thresholding) es la forma más simple de segmentación. Convierte una imagen en escala de grises a una imagen binaria (blanco y negro), asignando blanco a los píxeles por encima de un valor umbral y negro a los que están por debajo. Sirve para separar objetos del fondo.</p><div class="code-block max-w-lg mx-auto"># Píxeles > 127 se vuelven 255 (blanco), el resto 0 (negro)
+ret, img_binaria = cv2.threshold(img_gris, 127, 255, cv2.THRESH_BINARY)</div></div></div>
+            <div class="slide"><div class="slide-content"><h2 class="slide-title text-center">8.2 Filtros lineales (suavizado)</h2><p class="text-center max-w-3xl mx-auto mb-4">Estos filtros, como el desenfoque (blur), promedian el valor de cada píxel con sus vecinos. Esto reduce el ruido y los detalles finos, lo cual es un paso de pre-procesamiento común antes de tareas como la detección de bordes.</p><div class="code-block max-w-lg mx-auto"># Aplica un desenfoque promediando un área de 5x5 píxeles
+img_suavizada = cv2.blur(imagen, (5, 5))</div></div></div>
+            <div class="slide"><div class="slide-content"><h2 class="slide-title text-center">8.3 Filtros morfológicos</h2><p class="text-center max-w-3xl mx-auto mb-4">Estas operaciones modifican la forma de los objetos en una imagen binaria. La <strong>erosión</strong> reduce las regiones blancas (elimina ruido), mientras que la <strong>dilatación</strong> expande las regiones blancas (cierra agujeros).</p><div class="code-block max-w-xl mx-auto"># Se necesita un 'kernel', que es una pequeña matriz
+kernel = np.ones((5,5), np.uint8)
+
+# Erosión y Dilatación
+img_erosionada = cv2.erode(img_binaria, kernel, iterations=1)
+img_dilatada = cv2.dilate(img_binaria, kernel, iterations=1)</div></div></div>
+            <div class="slide"><div class="slide-content"><h2 class="slide-title text-center">8.4 Filtro Canny</h2><p class="text-center max-w-3xl mx-auto mb-4">Es un popular algoritmo de varios pasos para detectar una amplia gama de bordes. Funciona reduciendo el ruido, encontrando gradientes de intensidad y finalmente eliminando los píxeles que no son bordes para producir líneas finas y limpias.</p><div class="code-block max-w-lg mx-auto"># Detecta bordes entre los umbrales 100 y 200
+bordes = cv2.Canny(imagen, 100, 200)</div></div></div>
+            <div class="slide"><div class="slide-content"><h2 class="slide-title text-center">9. Contornos</h2><p class="text-center max-w-3xl mx-auto mb-4">Los contornos son curvas que unen todos los puntos continuos a lo largo del límite de un objeto que tienen el mismo color o intensidad. Son muy útiles para el análisis de formas, el cálculo de áreas y el reconocimiento de objetos.</p><div class="code-block max-w-2xl mx-auto"># Encuentra los contornos en una imagen binaria
+contornos, jerarquia = cv2.findContours(img_binaria, cv2.RETR_TREE, cv2.CHAIN_APPROX_SIMPLE)
+
+# Dibuja todos los contornos encontrados en verde
+cv2.drawContours(imagen, contornos, -1, (0, 255, 0), 3)</div></div></div>
+            <div class="slide"><div class="slide-content"><h2 class="slide-title text-center">11. Reconocimiento de objetos</h2><p class="text-center max-w-3xl mx-auto mb-4">Se utilizan clasificadores en cascada pre-entrenados para detectar objetos. Estos modelos, como los Haar Cascades, han sido entrenados con miles de imágenes positivas (ej. con caras) y negativas (sin caras) para aprender a identificar las características de un objeto específico.</p><div class="code-block max-w-2xl mx-auto"># Carga el clasificador pre-entrenado para caras
+clasificador_caras = cv2.CascadeClassifier('haarcascade_frontalface_default.xml')
+
+# Detecta las caras en la imagen en escala de grises
+caras = clasificador_caras.detectMultiScale(img_gris, 1.1, 4)</div></div></div>
+            <div class="slide">
+                <div class="slide-content text-center">
+                    <h2 class="slide-title">11.1-11.2 Laboratorio 4: Reconocimiento Facial</h2>
+                    <p class="text-lg max-w-3xl mx-auto mb-6">Esta es una de las aplicaciones más conocidas. Utilizando un archivo clasificador (Haar Cascade), el programa puede escanear una imagen e identificar las regiones que coinciden con las características de un rostro humano.</p>
+                    <canvas id="detectionCanvas" width="600" height="400" class="lab-canvas mx-auto"></canvas>
+                     <div class="mt-6 text-center">
+                         <button id="btnDetect" class="btn">Detectar Caras y Ojos</button>
+                     </div>
+                </div>
+            </div>
+            <div class="slide"><div class="slide-content"><h2 class="slide-title text-center">12. Operaciones básicas de manejo de vídeo</h2><p class="text-center max-w-3xl mx-auto mb-4">Un vídeo es simplemente una secuencia de imágenes (fotogramas). Para procesarlo, se crea un bucle que lee un fotograma en cada iteración, lo procesa como si fuera una imagen normal, y lo muestra en pantalla.</p><div class="code-block max-w-xl mx-auto"># Captura el vídeo desde la primera cámara web
+cap = cv2.VideoCapture(0)
+
+while True:
+    ret, frame = cap.read() # Lee un fotograma
+    # ... aquí va el procesamiento del 'frame' ...
+    cv2.imshow('Video', frame) # Muestra el fotograma
+    if cv2.waitKey(1) & 0xFF == ord('q'):
+        break
+cap.release()</div></div></div>
+            <div class="slide"><div class="slide-content"><h2 class="slide-title text-center">13/15. Procesamiento y seguimiento en vídeo</h2><p class="text-center max-w-3xl mx-auto mb-4">Aplicando las técnicas de procesamiento a cada fotograma de un vídeo, podemos realizar tareas en tiempo real. Un ejemplo común es el seguimiento por color (Color Tracking), donde aislamos un color específico para seguir un objeto en movimiento.</p><div class="code-block max-w-2xl mx-auto"># Dentro del bucle de vídeo...
+# 1. Convierte el fotograma a HSV
+hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
+# 2. Define un rango de color (ej. para azul)
+limite_inferior = np.array([110,50,50])
+limite_superior = np.array([130,255,255])
+# 3. Crea una máscara para ese color
+mascara = cv2.inRange(hsv, limite_inferior, limite_superior)
+# 4. Encuentra contornos en la máscara para localizar el objeto</div></div></div>
+            
+            <div class="slide">
+                <div class="slide-content text-center">
+                    <h2 class="slide-title">¡Felicitaciones!</h2>
+                    <p class="text-xl max-w-3xl mx-auto">Has completado los conceptos fundamentales de la Visión Artificial con OpenCV y Python. El siguiente paso es combinar estas técnicas para crear tus propias aplicaciones increíbles.</p>
+                     <p class="text-lg mt-8">Pulsa 'Siguiente' para empezar el examen final.</p>
+                </div>
+            </div>
+
+            <!-- Slide 35: Quiz -->
+            <div class="slide">
+                <div class="slide-content">
+                    <h2 class="slide-title text-center">Examen Final</h2>
+                    <div id="quiz-container" class="max-w-3xl mx-auto bg-white p-8 rounded-lg shadow-lg">
+                        <div id="quiz-header" class="flex justify-between items-center mb-4">
+                            <h3 id="question-text" class="text-xl font-semibold">Cargando pregunta...</h3>
+                            <span id="question-counter" class="text-gray-500 font-semibold"></span>
+                        </div>
+                        <div id="answers-container" class="space-y-4">
+                            <!-- Answer buttons will be generated here -->
+                        </div>
+                        <div class="mt-6 text-right">
+                             <button id="next-question-btn" class="btn" style="display: none;">Siguiente Pregunta</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 36: Results -->
+            <div class="slide">
+                 <div class="slide-content text-center">
+                    <h2 class="slide-title">Resultados del Examen</h2>
+                    <div class="bg-white p-8 rounded-lg shadow-lg max-w-md mx-auto">
+                        <p class="text-xl mb-4">Has completado el examen.</p>
+                        <p class="text-5xl font-bold text-[#74512D] mb-2" id="score-text">0/10</p>
+                        <p class="text-lg text-gray-600" id="score-message">¡Sigue estudiando!</p>
+                        <button id="restart-quiz-btn" class="btn mt-8">Volver a Intentar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-white/80 backdrop-blur-md border-t p-4">
+        <div class="container mx-auto flex items-center justify-between">
+            <button id="prevBtn" class="btn">Anterior</button>
+            <div id="slide-counter" class="text-center font-semibold">1 / 36</div>
+            <button id="nextBtn" class="btn">Siguiente</button>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.slide');
+            const nextBtn = document.getElementById('nextBtn');
+            const prevBtn = document.getElementById('prevBtn');
+            const slideCounter = document.getElementById('slide-counter');
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+
+            function showSlide(index) {
+                slides.forEach((slide, i) => {
+                    slide.classList.toggle('active', i === index);
+                });
+                slideCounter.textContent = `${index + 1} / ${totalSlides}`;
+                prevBtn.disabled = index === 0;
+                nextBtn.disabled = index === totalSlides - 1;
+            }
+
+            nextBtn.addEventListener('click', () => {
+                if (currentSlide < totalSlides - 1) {
+                    currentSlide++;
+                    showSlide(currentSlide);
+                }
+            });
+
+            prevBtn.addEventListener('click', () => {
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    showSlide(currentSlide);
+                }
+            });
+
+            showSlide(currentSlide);
+
+            // --- QUIZ LOGIC ---
+            const quizQuestions = [
+                { question: "¿Cuál es el componente fundamental de una imagen digital?", answers: ["Píxel", "Vector", "Capa", "Filtro"], correct: 0 },
+                { question: "¿Qué biblioteca de Python es la más utilizada para Visión Artificial?", answers: ["NumPy", "Pandas", "OpenCV", "Matplotlib"], correct: 2 },
+                { question: "¿Qué representa el atributo `.shape` de una imagen cargada con OpenCV?", answers: ["El tamaño del archivo en bytes.", "El nombre del archivo y su extensión.", "El alto, ancho y número de canales de color.", "La fecha de creación de la imagen."], correct: 2 },
+                { question: "¿Para qué se utiliza principalmente un filtro de suavizado (blur)?", answers: ["Para resaltar los bordes.", "Para reducir el ruido y los detalles.", "Para convertir la imagen a blanco y negro.", "Para aumentar el contraste."], correct: 1 },
+                { question: "¿Qué es un histograma en el contexto de análisis de imágenes?", answers: ["Un registro de las ediciones realizadas.", "Una gráfica de la distribución de intensidad de los píxeles.", "Una herramienta para dibujar formas.", "Un filtro para detectar caras."], correct: 1 },
+                { question: "¿Qué función de OpenCV se usa para dibujar un rectángulo?", answers: ["cv2.circle()", "cv2.line()", "cv2.rectangle()", "cv2.putText()"], correct: 2 },
+                { question: "¿Qué es un 'ROI' en el manejo de imágenes?", answers: ["Un tipo de filtro especial.", "Una Región de Interés (una parte recortada de la imagen).", "El color promedio de la imagen.", "Un algoritmo de rotación."], correct: 1 },
+                { question: "El filtro Canny es un algoritmo popular para...", answers: ["La detección de bordes.", "El seguimiento de color.", "El cambio de tamaño de la imagen.", "La compresión de la imagen."], correct: 0 },
+                { question: "¿Qué es un vídeo desde la perspectiva de la Visión Artificial?", answers: ["Un archivo de audio con imágenes.", "Una única imagen muy grande.", "Una secuencia de imágenes o fotogramas.", "Un formato de datos vectoriales."], correct: 2 },
+                { question: "¿Qué técnica se utiliza para detectar objetos como caras usando clasificadores pre-entrenados?", answers: ["Umbral adaptativo.", "Transformación morfológica.", "Haar Cascades.", "Histograma de color."], correct: 2 }
+            ];
+
+            const questionTextEl = document.getElementById('question-text');
+            const answersContainerEl = document.getElementById('answers-container');
+            const questionCounterEl = document.getElementById('question-counter');
+            const nextQuestionBtn = document.getElementById('next-question-btn');
+            const scoreTextEl = document.getElementById('score-text');
+            const scoreMessageEl = document.getElementById('score-message');
+            const restartQuizBtn = document.getElementById('restart-quiz-btn');
+
+            let currentQuestionIndex = 0;
+            let score = 0;
+
+            function startQuiz() {
+                currentQuestionIndex = 0;
+                score = 0;
+                showQuestion();
+            }
+
+            function showQuestion() {
+                const questionData = quizQuestions[currentQuestionIndex];
+                questionTextEl.textContent = questionData.question;
+                questionCounterEl.textContent = `Pregunta ${currentQuestionIndex + 1} de ${quizQuestions.length}`;
+                answersContainerEl.innerHTML = '';
+                nextQuestionBtn.style.display = 'none';
+
+                questionData.answers.forEach((answer, index) => {
+                    const button = document.createElement('button');
+                    button.textContent = answer;
+                    button.classList.add('answer-btn');
+                    button.dataset.index = index;
+                    button.addEventListener('click', selectAnswer);
+                    answersContainerEl.appendChild(button);
+                });
+            }
+            
+            function selectAnswer(e) {
+                const selectedButton = e.target;
+                const selectedIndex = parseInt(selectedButton.dataset.index);
+                const correctIndex = quizQuestions[currentQuestionIndex].correct;
+
+                if (selectedIndex === correctIndex) {
+                    score++;
+                    selectedButton.classList.add('correct');
+                } else {
+                    selectedButton.classList.add('incorrect');
+                }
+                
+                Array.from(answersContainerEl.children).forEach((button, index) => {
+                    if (index === correctIndex) {
+                        button.classList.add('correct');
+                    }
+                    button.removeEventListener('click', selectAnswer);
+                    button.classList.add('answered');
+                });
+                
+                nextQuestionBtn.style.display = 'inline-block';
+            }
+            
+            function showResults() {
+                scoreTextEl.textContent = `${score}/${quizQuestions.length}`;
+                if (score > 7) {
+                    scoreMessageEl.textContent = "¡Excelente trabajo!";
+                } else if (score > 4) {
+                    scoreMessageEl.textContent = "¡Buen esfuerzo! Sigue practicando.";
+                } else {
+                    scoreMessageEl.textContent = "¡No te rindas! Repasa los conceptos.";
+                }
+                currentSlide = totalSlides - 1;
+                showSlide(currentSlide);
+            }
+
+            nextQuestionBtn.addEventListener('click', () => {
+                currentQuestionIndex++;
+                if (currentQuestionIndex < quizQuestions.length) {
+                    showQuestion();
+                } else {
+                    showResults();
+                }
+            });
+            
+            restartQuizBtn.addEventListener('click', () => {
+                currentSlide = totalSlides - 2; // Go back to quiz slide
+                showSlide(currentSlide);
+                startQuiz();
+            });
+
+            // Start quiz when its slide is shown
+            const quizSlideIndex = totalSlides - 2;
+            const observer = new MutationObserver((mutations) => {
+                mutations.forEach((mutation) => {
+                    if (mutation.attributeName === 'class' && slides[quizSlideIndex].classList.contains('active')) {
+                        startQuiz();
+                    }
+                });
+            });
+            observer.observe(slides[quizSlideIndex], { attributes: true });
+
+
+            // --- LABS LOGIC ---
+            const imageURL = 'https://placehold.co/500x375/E07A5F/FFF?text=Hola+OpenCV';
+            const detectionImageURL = 'https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=600';
+
+            function loadImageToCanvas(url, canvas, callback) {
+                const ctx = canvas.getContext('2d');
+                const img = new Image();
+                img.crossOrigin = "Anonymous";
+                img.onload = () => {
+                    if(canvas.width !== img.width) canvas.width = img.width;
+                    if(canvas.height !== img.height) canvas.height = img.height;
+                    ctx.drawImage(img, 0, 0);
+                    if (callback) callback();
+                };
+                img.src = url;
+            }
+
+            // Lab 1: Load Image
+            loadImageToCanvas(imageURL, document.getElementById('lab1Canvas'));
+
+            // Lab 2: Drawing
+            const drawingCanvas = document.getElementById('drawingCanvas');
+            const drawingCtx = drawingCanvas.getContext('2d');
+            const toolButtons = document.querySelectorAll('.drawing-tool');
+            const clearDrawingBtn = document.getElementById('btnClearDrawing');
+            let isDrawing = false, currentTool = 'line', startX, startY, snapshot;
+
+            const setCanvasBackground = () => {
+                drawingCtx.fillStyle = '#FFFFFF';
+                drawingCtx.fillRect(0, 0, drawingCanvas.width, drawingCanvas.height);
+            };
+            setCanvasBackground();
+            
+            const getMousePos = (e) => ({ x: e.offsetX, y: e.offsetY });
+
+            drawingCanvas.addEventListener('mousedown', (e) => {
+                isDrawing = true;
+                const pos = getMousePos(e);
+                startX = pos.x;
+                startY = pos.y;
+                drawingCtx.beginPath();
+                drawingCtx.lineWidth = 3;
+                drawingCtx.strokeStyle = '#E07A5F';
+                snapshot = drawingCtx.getImageData(0, 0, drawingCanvas.width, drawingCanvas.height);
+            });
+
+            drawingCanvas.addEventListener('mousemove', (e) => {
+                if (!isDrawing) return;
+                drawingCtx.putImageData(snapshot, 0, 0);
+                const pos = getMousePos(e);
+                if (currentTool === 'line') {
+                    drawingCtx.beginPath();
+                    drawingCtx.moveTo(startX, startY);
+                    drawingCtx.lineTo(pos.x, pos.y);
+                    drawingCtx.stroke();
+                } else if (currentTool === 'rectangle') {
+                    drawingCtx.strokeRect(startX, startY, pos.x - startX, pos.y - startY);
+                } else if (currentTool === 'circle') {
+                    drawingCtx.beginPath();
+                    const radius = Math.sqrt(Math.pow((pos.x - startX), 2) + Math.pow((pos.y - startY), 2));
+                    drawingCtx.arc(startX, startY, radius, 0, 2 * Math.PI);
+                    drawingCtx.stroke();
+                }
+            });
+
+            drawingCanvas.addEventListener('mouseup', () => isDrawing = false);
+            toolButtons.forEach(btn => btn.addEventListener('click', () => {
+                document.querySelector('.drawing-tool.active').classList.remove('active');
+                btn.classList.add('active');
+                currentTool = btn.dataset.tool;
+            }));
+            clearDrawingBtn.addEventListener('click', setCanvasBackground);
+
+            // Lab 3: Histogram
+            let histogramChart;
+            const histogramImageCanvas = document.getElementById('histogramImage');
+            const histogramChartCanvas = document.getElementById('histogramChart');
+
+            function updateHistogram() {
+                const ctx = histogramImageCanvas.getContext('2d');
+                const imageData = ctx.getImageData(0, 0, histogramImageCanvas.width, histogramImageCanvas.height);
+                const grayValues = new Array(256).fill(0);
+                for (let i = 0; i < imageData.data.length; i += 4) {
+                    const gray = Math.round(0.299 * imageData.data[i] + 0.587 * imageData.data[i + 1] + 0.114 * imageData.data[i + 2]);
+                    grayValues[gray]++;
+                }
+
+                if (histogramChart) {
+                    histogramChart.data.datasets[0].data = grayValues;
+                    histogramChart.update();
+                } else {
+                    histogramChart = new Chart(histogramChartCanvas.getContext('2d'), {
+                        type: 'bar',
+                        data: {
+                            labels: Array.from({length: 256}, (_, i) => i),
+                            datasets: [{
+                                label: 'Intensidad', data: grayValues, backgroundColor: 'rgba(116, 81, 45, 0.6)',
+                            }]
+                        },
+                        options: { maintainAspectRatio: false, scales: { x: { display: false }, y: { beginAtZero: true } }, plugins: { legend: { display: false } } }
+                    });
+                }
+            }
+            loadImageToCanvas(imageURL, histogramImageCanvas, updateHistogram);
+            
+            // Lab 4: Detection
+            const detectionCanvas = document.getElementById('detectionCanvas');
+            const faces = [ {x: 230, y: 90, w: 150, h: 150, eyes: [{x:255, y:140, r:10}, {x:325, y:140, r:10}]} ];
+
+            loadImageToCanvas(detectionImageURL, detectionCanvas);
+            document.getElementById('btnDetect').addEventListener('click', () => {
+                const ctx = detectionCanvas.getContext('2d');
+                loadImageToCanvas(detectionImageURL, detectionCanvas, () => {
+                    faces.forEach(face => {
+                        ctx.strokeStyle = 'lime';
+                        ctx.lineWidth = 3;
+                        ctx.strokeRect(face.x, face.y, face.w, face.h);
+                        ctx.strokeStyle = 'cyan';
+                        face.eyes.forEach(eye => {
+                           ctx.beginPath();
+                           ctx.arc(eye.x, eye.y, eye.r, 0, 2*Math.PI);
+                           ctx.stroke();
+                        });
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+

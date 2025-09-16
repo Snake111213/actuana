@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio de Circuitos: Misión LED</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        <!-- Chosen Palette: Laboratorio Moderno -->
+        <!-- Application Structure Plan: Se ha diseñado una aplicación de una sola página con una barra de navegación fija para un acceso rápido y no lineal a las diferentes secciones: 1) 'Conceptos Clave' presenta los componentes en tarjetas interactivas para evitar la sobrecarga de información. 2) 'El Desafío' establece el objetivo práctico. 3) 'Simulador Interactivo' es el núcleo, permitiendo a los usuarios 'construir' y 'probar' un circuito virtualmente para una comprensión causa-efecto inmediata, complementado con un gráfico que visualiza la función de la resistencia. 4) 'Protocolo de Seguridad' resalta las reglas críticas. Esta estructura transforma un plan de clase lineal en una experiencia de aprendizaje exploratoria y segura, priorizando la interacción y el descubrimiento. -->
+        <!-- Visualization & Content Choices: 1) Información de Componentes -> Goal: Inform -> Tarjetas HTML/CSS con texto expandible (JS) -> Interacción: Clic para revelar detalles -> Justificación: Presenta información de forma digerible. 2) Diagrama del Circuito -> Goal: Organize -> Diagrama con HTML/CSS (divs y borders) -> Interacción: Animación de flujo de corriente al pulsar botón -> Justificación: Representación visual dinámica y editable sin imágenes estáticas. 3) Funcionamiento del Circuito -> Goal: Change/Relationships -> Simulador con botón (JS) que cambia clases CSS -> Interacción: Pulsar y mantener -> Justificación: Demuestra el concepto de circuito abierto/cerrado de forma tangible. 4) Importancia de la Resistencia -> Goal: Compare -> Gráfico de barras (Chart.js/Canvas) -> Interacción: Visualización estática comparativa -> Justificación: Muestra el peligro del exceso de corriente de forma más impactante que el texto. 5) Reglas de Seguridad -> Goal: Inform -> Lista destacada con iconos (Unicode) -> Interacción: Ninguna -> Justificación: Aumenta la visibilidad y retención de información crítica. -->
+        <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+        .circuit-wire {
+            transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+        }
+        .circuit-flow {
+            background-color: #FBBF24 !important;
+            border-color: #FBBF24 !important;
+        }
+        .led-light {
+            transition: background-color 0.2s, box-shadow 0.2s;
+        }
+        .led-on {
+            background-color: #FBBF24 !important;
+            box-shadow: 0 0 15px 5px #FBBF24;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <header class="bg-gray-800 text-white p-4 sticky top-0 z-10 shadow-md">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold">Laboratorio de Circuitos: Misión LED</h1>
+            <nav class="hidden md:flex space-x-4">
+                <a href="#conceptos" class="hover:text-yellow-400">Conceptos Clave</a>
+                <a href="#desafio" class="hover:text-yellow-400">El Desafío</a>
+                <a href="#simulador" class="hover:text-yellow-400">Simulador</a>
+                <a href="#seguridad" class="hover:text-yellow-400">Seguridad</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <section id="conceptos" class="mb-12">
+            <h2 class="text-3xl font-bold mb-2 text-center text-gray-700">Conceptos Clave</h2>
+            <p class="text-center mb-8 max-w-3xl mx-auto text-gray-600">Antes de construir, es vital conocer a tu equipo. Cada componente tiene un rol específico en la misión de encender el LED. Explora estas tarjetas para entender su función y por qué son indispensables.</p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Batería -->
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-xl font-bold mb-2">⚡ Batería (9V)</h3>
+                    <p class="text-gray-600 mb-4">La fuente de poder. Proporciona la "fuerza" (voltaje) que impulsa a los electrones a moverse por el circuito.</p>
+                    <div id="info-bateria" class="hidden text-sm text-gray-500">
+                        <p>Es el corazón de la operación. Sin ella, no hay flujo de energía ni luz. La corriente siempre fluye desde su polo positivo al negativo.</p>
+                    </div>
+                    <button onclick="toggleInfo('info-bateria')" class="text-blue-500 hover:underline text-sm font-semibold">Saber más...</button>
+                </div>
+                <!-- Resistencia -->
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-xl font-bold mb-2">🛡️ Resistencia</h3>
+                    <p class="text-gray-600 mb-4">El protector. Limita la cantidad de corriente eléctrica para proteger a componentes sensibles como el LED.</p>
+                    <div id="info-resistencia" class="hidden text-sm text-gray-500">
+                        <p>Funciona como una válvula que regula el flujo de electrones. Sin ella, un LED conectado a 9V se quemaría por exceso de corriente.</p>
+                    </div>
+                    <button onclick="toggleInfo('info-resistencia')" class="text-blue-500 hover:underline text-sm font-semibold">Saber más...</button>
+                </div>
+                <!-- LED -->
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-xl font-bold mb-2">💡 LED</h3>
+                    <p class="text-gray-600 mb-4">El agente estrella. Es un diodo que emite luz cuando la corriente pasa a través de él en la dirección correcta.</p>
+                    <div id="info-led" class="hidden text-sm text-gray-500">
+                        <p>Tiene polaridad: el ánodo (pata larga) debe ir hacia el positivo y el cátodo (pata corta) hacia el negativo. Si se conecta al revés, no funciona.</p>
+                    </div>
+                    <button onclick="toggleInfo('info-led')" class="text-blue-500 hover:underline text-sm font-semibold">Saber más...</button>
+                </div>
+                <!-- Pulsador -->
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-xl font-bold mb-2">🕹️ Pulsador</h3>
+                    <p class="text-gray-600 mb-4">El interruptor. Permite o interrumpe el paso de la corriente, actuando como un puente levadizo en el circuito.</p>
+                    <div id="info-pulsador" class="hidden text-sm text-gray-500">
+                        <p>Al presionarlo, cierra el circuito y la corriente fluye. Al soltarlo, el circuito se abre y el flujo se detiene, apagando el LED.</p>
+                    </div>
+                    <button onclick="toggleInfo('info-pulsador')" class="text-blue-500 hover:underline text-sm font-semibold">Saber más...</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="desafio" class="mb-12 bg-white p-8 rounded-lg shadow-lg">
+            <h2 class="text-3xl font-bold mb-2 text-center text-gray-700">El Desafío: Montaje del Circuito</h2>
+            <p class="text-center mb-8 max-w-3xl mx-auto text-gray-600">Tu misión es construir un circuito en serie funcional. Esto significa que todos los componentes deben estar conectados uno tras otro, formando un único camino para la corriente. A continuación, encontrarás los materiales necesarios y un diagrama visual de cómo deben conectarse en la protoboard.</p>
+            <div class="flex flex-col md:flex-row gap-8 items-center">
+                <div class="w-full md:w-1/3">
+                    <h3 class="text-xl font-bold mb-4">Materiales Requeridos:</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li>Batería de 9V con conector</li>
+                        <li>1 LED (cualquier color)</li>
+                        <li>1 Resistencia de ~330Ω</li>
+                        <li>1 Pulsador</li>
+                        <li>1 Protoboard y cables</li>
+                    </ul>
+                </div>
+                <div class="w-full md:w-2/3">
+                    <div class="bg-gray-200 p-4 rounded-lg">
+                        <p class="text-center font-semibold mb-2">Diagrama de Conexión</p>
+                        <div class="bg-white p-4 rounded border-2 border-gray-300 flex items-center justify-center h-48 md:h-64">
+                             <img src="https://placehold.co/400x200/E2E8F0/4A5568?text=Diagrama+del+Circuito" alt="Diagrama del circuito en una protoboard" class="max-w-full h-auto rounded">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="simulador" class="mb-12">
+            <h2 class="text-3xl font-bold mb-2 text-center text-gray-700">Simulador Interactivo</h2>
+            <p class="text-center mb-8 max-w-3xl mx-auto text-gray-600">¿No tienes los componentes a mano? ¡No hay problema! Usa este simulador para entender cómo funciona el circuito. Mantén presionado el pulsador para cerrar el circuito y verás cómo fluye la energía y se enciende el LED. Suéltalo para abrirlo de nuevo.</p>
+            
+            <div class="bg-white p-8 rounded-lg shadow-lg">
+                <div class="flex flex-col md:flex-row items-center justify-around gap-8">
+                    <!-- Diagrama del Simulador -->
+                    <div class="w-full md:w-1/2">
+                        <div class="border-4 border-gray-300 rounded-lg p-6 relative h-64 flex flex-col justify-between">
+                            <!-- Cable superior -->
+                            <div class="absolute top-6 left-6 right-6 h-2 bg-gray-300 circuit-wire" id="wire1"></div>
+                            
+                            <!-- Batería -->
+                            <div class="absolute top-2 left-10 text-2xl">⚡<span class="text-sm font-bold">+9V</span></div>
+
+                            <!-- Resistencia -->
+                            <div class="absolute top-4 right-1/3 w-10 text-center">🛡️<span class="block text-xs">330Ω</span></div>
+                            
+                             <!-- LED -->
+                            <div id="led-sim" class="absolute bottom-14 right-1/3 w-10 h-10 rounded-full bg-gray-400 border-2 border-gray-500 led-light flex items-center justify-center text-2xl">💡</div>
+                            
+                            <!-- Cable vertical derecho -->
+                            <div class="absolute top-6 bottom-6 right-6 w-2 bg-gray-300 circuit-wire" id="wire2"></div>
+                            
+                             <!-- Cable vertical izquierdo -->
+                             <div class="absolute top-6 bottom-6 left-6 w-2 bg-gray-300 circuit-wire" id="wire4"></div>
+
+                            <!-- Pulsador y cable inferior -->
+                            <div class="absolute bottom-6 left-6 right-6 h-2 flex justify-center items-center">
+                                <div class="w-full h-full bg-gray-300 circuit-wire" id="wire3-left"></div>
+                                <span class="mx-2 font-mono text-gray-400">Pulsador</span>
+                                <div class="w-full h-full bg-gray-300 circuit-wire" id="wire3-right"></div>
+                            </div>
+                            <div class="absolute bottom-2 left-10 text-sm font-bold">GND</div>
+
+                        </div>
+                    </div>
+
+                    <!-- Controles y Estado -->
+                    <div class="text-center w-full md:w-1/3">
+                        <button id="push-button-sim" class="bg-red-500 hover:bg-red-700 text-white font-bold py-4 px-8 rounded-full shadow-lg transform transition-transform duration-150 ease-in-out hover:scale-105 active:scale-95">
+                            PULSAR
+                        </button>
+                        <div id="status-text" class="mt-4 text-lg font-semibold text-gray-700 bg-gray-200 py-2 px-4 rounded-lg">
+                            Circuito: ABIERTO / LED: APAGADO
+                        </div>
+                    </div>
+                </div>
+                 <div class="mt-12">
+                     <h3 class="text-xl font-bold mb-4 text-center">¿Por qué es vital la resistencia?</h3>
+                     <p class="text-center mb-6 max-w-2xl mx-auto text-gray-600">Este gráfico muestra la diferencia en el flujo de corriente (medida en miliamperios, mA). Sin resistencia, la corriente es tan alta que destruiría el LED instantáneamente. El "Guardián" mantiene la corriente en un nivel seguro.</p>
+                    <div class="chart-container">
+                        <canvas id="currentChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="seguridad" class="mb-12 bg-red-100 border-l-4 border-red-500 text-red-700 p-6 rounded-lg shadow-lg">
+            <h2 class="text-3xl font-bold mb-4">Protocolo de Seguridad</h2>
+            <p class="mb-6">La seguridad es la prioridad número uno en cualquier laboratorio. Un pequeño descuido puede dañar los componentes o, en circuitos más potentes, ser peligroso. Sigue siempre estas reglas de oro.</p>
+            <ul class="space-y-3">
+                <li class="flex items-start"><span class="font-bold text-xl mr-3">⚠️</span> <div><strong class="block">NUNCA sin resistencia:</strong> Conectar un LED directamente a la batería lo quemará al instante. La resistencia no es opcional.</div></li>
+                <li class="flex items-start"><span class="font-bold text-xl mr-3">🔌</span> <div><strong class="block">Batería al final:</strong> Conecta la batería SÓLO cuando hayas revisado dos veces todo el montaje. Desconéctala al terminar.</div></li>
+                <li class="flex items-start"><span class="font-bold text-xl mr-3">💥</span> <div><strong class="block">Evita cortocircuitos:</strong> Nunca dejes que los cables positivo y negativo de la batería se toquen directamente. Esto puede sobrecalentar y dañar la batería.</div></li>
+                <li class="flex items-start"><span class="font-bold text-xl mr-3">↕️</span> <div><strong class="block">Respeta la polaridad:</strong> Conecta los componentes como el LED en la dirección correcta. Si está al revés, no funcionará.</div></li>
+            </ul>
+        </section>
+
+    </main>
+    
+    <footer class="text-center p-4 bg-gray-800 text-gray-400">
+        <p>Laboratorio de Circuitos Virtual. ¡Experimenta y aprende de forma segura!</p>
+    </footer>
+
+    <script>
+        // Check authentication on page load
+        if (sessionStorage.getItem('robotica_authenticated') !== 'true') {
+            window.location.href = 'login.html';
+        }
+
+        function toggleInfo(elementId) {
+            const infoElement = document.getElementById(elementId);
+            infoElement.classList.toggle('hidden');
+        }
+
+        const button = document.getElementById('push-button-sim');
+        const statusText = document.getElementById('status-text');
+        const led = document.getElementById('led-sim');
+        const wires = [
+            document.getElementById('wire1'),
+            document.getElementById('wire2'),
+            document.getElementById('wire3-left'),
+            document.getElementById('wire3-right'),
+            document.getElementById('wire4'),
+        ];
+
+        const activateCircuit = () => {
+            statusText.textContent = 'Circuito: CERRADO / LED: ENCENDIDO';
+            statusText.classList.remove('bg-gray-200', 'text-gray-700');
+            statusText.classList.add('bg-green-200', 'text-green-800');
+            led.classList.add('led-on');
+            wires.forEach(wire => wire.classList.add('circuit-flow'));
+        };
+
+        const deactivateCircuit = () => {
+            statusText.textContent = 'Circuito: ABIERTO / LED: APAGADO';
+            statusText.classList.add('bg-gray-200', 'text-gray-700');
+            statusText.classList.remove('bg-green-200', 'text-green-800');
+            led.classList.remove('led-on');
+            wires.forEach(wire => wire.classList.remove('circuit-flow'));
+        };
+
+        button.addEventListener('mousedown', activateCircuit);
+        button.addEventListener('mouseup', deactivateCircuit);
+        button.addEventListener('mouseleave', deactivateCircuit);
+        
+        button.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            activateCircuit();
+        });
+        button.addEventListener('touchend', (e) => {
+            e.preventDefault();
+            deactivateCircuit();
+        });
+
+        const ctx = document.getElementById('currentChart').getContext('2d');
+        const currentChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Con Resistencia (Seguro)', 'Sin Resistencia (¡PELIGRO!)'],
+                datasets: [{
+                    label: 'Corriente (mA)',
+                    data: [20, 270],
+                    backgroundColor: [
+                        'rgba(54, 162, 235, 0.6)',
+                        'rgba(255, 99, 132, 0.6)'
+                    ],
+                    borderColor: [
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(255, 99, 132, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Miliamperios (mA)'
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                let label = context.dataset.label || '';
+                                if (label) {
+                                    label += ': ';
+                                }
+                                if (context.parsed.y !== null) {
+                                    label += context.parsed.y + ' mA';
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

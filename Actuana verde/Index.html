@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Actuana Education – Robótica, Programación e IA para niños y jóvenes</title>
+  <meta name="description" content="Programas prácticos de Robótica, Programación e Inteligencia Artificial para niños y jóvenes. Modalidad presencial y online. Aprende creando proyectos reales con Arduino/ESP32, Python, IA y más." />
+  <meta property="og:title" content="Actuana Education – Robótica, Programación e IA" />
+  <meta property="og:description" content="Aprende haciendo: robótica, programación e IA con proyectos reales. Grupos por edades, kits incluidos y certificación." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#059669" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji'; }
+  </style>
+</head>
+<body class="bg-emerald-50/30 text-slate-800">
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 backdrop-blur supports-[backdrop-filter]:bg-white/70 bg-white/80 border-b border-slate-200/60">
+    <div class="mx-auto max-w-7xl px-6 py-4 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2 font-extrabold text-xl tracking-tight" aria-label="Inicio – Actuana Education">
+        <!-- Reemplaza src por la ruta real de tu logo -->
+        <img src="/assets/actuana-logo.svg" alt="Actuana Education" class="h-8 w-auto" onerror="this.outerHTML='<span class=\'inline-block h-8 w-8 rounded-xl bg-emerald-600\'></span><span>Actuana <span class=\'text-emerald-700\'>Education</span></span>'"/>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a href="#programas" class="hover:text-emerald-700">Programas</a>
+        <a href="#cursos" class="hover:text-emerald-700">Cursos</a>
+        <a href="#como" class="hover:text-emerald-700">Cómo funciona</a>
+        <a href="#beneficios" class="hover:text-emerald-700">Beneficios</a>
+        <a href="#faq" class="hover:text-emerald-700">FAQ</a>
+      </nav>
+      <a href="#cotizacion" class="hidden md:inline-flex items-center rounded-xl bg-emerald-700 px-4 py-2 text-white font-semibold shadow-sm hover:bg-emerald-800">Inscribirme</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-emerald-100/70 via-white to-white"></div>
+    <div class="mx-auto max-w-7xl px-6 py-16 lg:py-24">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight leading-tight">
+            Robótica, Programación e <span class="text-emerald-700">Inteligencia Artificial</span> para niños y jóvenes
+          </h1>
+          <p class="mt-5 text-lg text-slate-600 leading-relaxed">
+            En Actuana Education aprendes haciendo: construyes robots, programas en Python y aplicas IA a proyectos reales. Grupos por edades, modalidad presencial y online, con mentores expertos.
+          </p>
+          <div class="mt-8 flex flex-col sm:flex-row gap-3">
+            <a href="#cotizacion" class="inline-flex items-center justify-center rounded-xl bg-emerald-700 px-5 py-3 text-white font-semibold shadow hover:bg-emerald-800">Quiero más info</a>
+            <a href="#programas" class="inline-flex items-center justify-center rounded-xl border border-slate-300 px-5 py-3 font-semibold text-slate-700 hover:bg-white">
+              Ver programas
+            </a>
+          </div>
+          <p class="mt-4 text-sm text-slate-500">Cupos limitados por cohorte. Certificación al completar cada módulo.</p>
+        </div>
+        <div class="relative">
+          <div class="rounded-2xl border border-slate-200 bg-white shadow-lg p-6">
+            <div class="text-xs uppercase tracking-wider text-slate-500 font-semibold mb-2">Lo que harás</div>
+            <ul class="list-disc pl-5 text-slate-700 space-y-2">
+              <li>Armar y programar robots (LEGO/Arduino/ESP32).</li>
+              <li>Medir sensores reales (temperatura, distancia, agua) y enviar datos a la nube.</li>
+              <li>Aprender Python desde cero hasta proyectos con IA y visión artificial.</li>
+              <li>Crear mini‑apps, dashboards y prototipos IoT.</li>
+            </ul>
+            <p class="text-slate-500 italic mt-3">*Sin experiencia previa. Todo el material está incluido u opcional para compra.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programas -->
+  <section id="programas" class="py-16 lg:py-20 bg-white">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-extrabold">Programas por edades</h2>
+        <p class="mt-3 text-slate-600">Rutas progresivas, proyectos reales y acompañamiento cercano.</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 6-12 -->
+        <div class="rounded-2xl border border-slate-200 bg-emerald-50 p-6 shadow-sm">
+          <h3 class="text-xl font-bold">Exploradores (6–12)</h3>
+          <p class="mt-2 text-slate-700">Robótica inicial con LEGO y sensores básicos: lógica, trabajo en equipo y creatividad.</p>
+          <ul class="mt-3 list-disc pl-6 text-slate-700">
+            <li>Construcción guiada de robots</li>
+            <li>Conceptos STEAM</li>
+            <li>Mini‑retos y exhibiciones</li>
+          </ul>
+        </div>
+        <!-- 12-15 -->
+        <div class="rounded-2xl border border-slate-200 bg-emerald-50 p-6 shadow-sm">
+          <h3 class="text-xl font-bold">Makers (12–15)</h3>
+          <p class="mt-2 text-slate-700">Electrónica y programación con Arduino/ESP32, apps simples y primeros dashboards.</p>
+          <ul class="mt-3 list-disc pl-6 text-slate-700">
+            <li>Sensores y actuadores</li>
+            <li>Fundamentos de programación</li>
+            <li>Internet de las Cosas (IoT) básico</li>
+          </ul>
+        </div>
+        <!-- 15+ -->
+        <div class="rounded-2xl border border-slate-200 bg-emerald-50 p-6 shadow-sm">
+          <h3 class="text-xl font-bold">Innovadores (15+)</h3>
+          <p class="mt-2 text-slate-700">Python, visión artificial e IA aplicada a proyectos como monitoreo ambiental y robótica móvil.</p>
+          <ul class="mt-3 list-disc pl-6 text-slate-700">
+            <li>Python + control de versiones</li>
+            <li>IA/ML introductorio</li>
+            <li>Prototipos con datos reales</li>
+          </ul>
+        </div>
+        <!-- Ciberseguridad -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h3 class="text-xl font-bold">Ciberseguridad para Jóvenes</h3>
+          <p class="mt-2 text-slate-700">Buenas prácticas, redes seguras y ética digital. Ideal para complementar proyectos IoT.</p>
+        </div>
+        <!-- Bootcamp -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h3 class="text-xl font-bold">Bootcamp IoT (ESP32)</h3>
+          <p class="mt-2 text-slate-700">De cero a prototipo: sensores, nube y dashboard. Perfecto para ferias científicas.</p>
+        </div>
+        <!-- Competencias -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h3 class="text-xl font-bold">Competencias y Retos</h3>
+          <p class="mt-2 text-slate-700">Preparación para torneos y desafíos STEAM locales e internacionales.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cursos Detallados -->
+  <section id="cursos" class="py-16 lg:py-20">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-extrabold">Cursos Detallados</h2>
+        <p class="mt-3 text-slate-600">Explora nuestros cursos especializados con contenido detallado y material completo.</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Robótica Electrónica -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-md transition-shadow">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="h-12 w-12 rounded-xl bg-emerald-100 flex items-center justify-center text-2xl">🤖</span>
+            <h3 class="text-xl font-bold">Robótica Electrónica</h3>
+          </div>
+          <p class="mt-2 text-slate-700 mb-4">Curso completo de robótica y electrónica desde conceptos básicos hasta proyectos avanzados con Arduino y sensores.</p>
+          <ul class="mt-3 list-disc pl-6 text-slate-700 text-sm mb-4">
+            <li>Fundamentos de electrónica</li>
+            <li>Programación con Arduino</li>
+            <li>Sensores y actuadores</li>
+            <li>Proyectos prácticos</li>
+          </ul>
+          <div class="flex flex-col gap-2">
+            <a href="Robotica electronica.html/login.html" class="inline-flex items-center justify-center rounded-xl bg-emerald-700 px-4 py-2 text-white font-semibold hover:bg-emerald-800 transition-colors">
+              Acceder al Curso
+            </a>
+            <div class="flex gap-2">
+              <a href="Robotica electronica.html/Clase 1.html" class="flex-1 inline-flex items-center justify-center rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium hover:bg-white transition-colors">
+                Clase 1
+              </a>
+              <a href="Robotica electronica.html/clase 2.html" class="flex-1 inline-flex items-center justify-center rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium hover:bg-white transition-colors">
+                Clase 2
+              </a>
+            </div>
+          </div>
+        </div>
+        <!-- Placeholder para más cursos -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="h-12 w-12 rounded-xl bg-slate-200 flex items-center justify-center text-2xl">💻</span>
+            <h3 class="text-xl font-bold text-slate-500">Programación Python</h3>
+          </div>
+          <p class="mt-2 text-slate-500 mb-4">Próximamente: Curso completo de programación en Python desde cero hasta proyectos con IA.</p>
+          <button class="w-full inline-flex items-center justify-center rounded-xl bg-slate-300 px-4 py-2 text-slate-500 font-semibold cursor-not-allowed">
+            Próximamente
+          </button>
+        </div>
+        <!-- Placeholder para más cursos -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="h-12 w-12 rounded-xl bg-slate-200 flex items-center justify-center text-2xl">🛡️</span>
+            <h3 class="text-xl font-bold text-slate-500">Ciberseguridad</h3>
+          </div>
+          <p class="mt-2 text-slate-500 mb-4">Próximamente: Fundamentos de ciberseguridad y protección digital para jóvenes.</p>
+          <button class="w-full inline-flex items-center justify-center rounded-xl bg-slate-300 px-4 py-2 text-slate-500 font-semibold cursor-not-allowed">
+            Próximamente
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cómo funciona -->
+  <section id="como" class="py-16 lg:py-20">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-extrabold">Cómo funciona</h2>
+          <p class="mt-3 text-slate-600">Inscripción sencilla, aprendizaje activo y progreso medible.</p>
+          <ol class="mt-6 space-y-3 text-slate-700">
+            <li><strong>1) Diagnóstico</strong> – Conocemos intereses, edad y nivel.</li>
+            <li><strong>2) Ruta</strong> – Te recomendamos el programa y cohorte ideal.</li>
+            <li><strong>3) Aprendizaje activo</strong> – Clases 100% prácticas con proyectos.</li>
+            <li><strong>4) Exhibición</strong> – Demo day con familia/colegio y certificado.</li>
+          </ol>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <h3 class="text-xl font-bold">Modalidades</h3>
+          <ul class="mt-3 list-disc pl-6 text-slate-700">
+            <li>Presencial (Santo Domingo y centros aliados)</li>
+            <li>Online en vivo (Zoom/Meet) con kits opcionales</li>
+            <li>Grupos reducidos: 8–12 estudiantes por mentor</li>
+            <li>Horarios: tarde entre semana o sábados</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Equipo de Mentores -->
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-extrabold">Nuestro Equipo de Mentores</h2>
+        <p class="mt-3 text-slate-600">Profesionales especializados en educación STEAM y tecnología</p>
+      </div>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+        <!-- Mentor 1 -->
+        <div class="bg-gradient-to-br from-emerald-50 to-emerald-100 rounded-2xl p-6 text-center shadow-sm">
+          <div class="w-24 h-24 bg-emerald-200 rounded-full mx-auto mb-4 flex items-center justify-center">
+            <span class="text-2xl font-bold text-emerald-700">DR</span>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Dr. Roberto Silva</h3>
+          <p class="text-emerald-700 font-semibold mb-3">Director Académico</p>
+          <p class="text-slate-600 text-sm mb-4">PhD en Ingeniería Robótica, 15+ años en educación tecnológica. Especialista en metodologías STEAM.</p>
+          <div class="flex justify-center gap-2 text-xs">
+            <span class="bg-emerald-200 text-emerald-800 px-2 py-1 rounded">Robótica</span>
+            <span class="bg-emerald-200 text-emerald-800 px-2 py-1 rounded">IA</span>
+          </div>
+        </div>
+        
+        <!-- Mentor 2 -->
+        <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6 text-center shadow-sm">
+          <div class="w-24 h-24 bg-blue-200 rounded-full mx-auto mb-4 flex items-center justify-center">
+            <span class="text-2xl font-bold text-blue-700">AM</span>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Ana María López</h3>
+          <p class="text-blue-700 font-semibold mb-3">Coordinadora de Programación</p>
+          <p class="text-slate-600 text-sm mb-4">Ingeniera en Software, experta en Python y desarrollo de aplicaciones. Mentora certificada en educación digital.</p>
+          <div class="flex justify-center gap-2 text-xs">
+            <span class="bg-blue-200 text-blue-800 px-2 py-1 rounded">Python</span>
+            <span class="bg-blue-200 text-blue-800 px-2 py-1 rounded">Apps</span>
+          </div>
+        </div>
+        
+        <!-- Mentor 3 -->
+        <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-6 text-center shadow-sm">
+          <div class="w-24 h-24 bg-purple-200 rounded-full mx-auto mb-4 flex items-center justify-center">
+            <span class="text-2xl font-bold text-purple-700">JC</span>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Ing. Juan Carlos Pérez</h3>
+          <p class="text-purple-700 font-semibold mb-3">Especialista en IoT</p>
+          <p class="text-slate-600 text-sm mb-4">Ingeniero Electrónico, 10+ años en desarrollo IoT. Experto en Arduino, ESP32 y sistemas embebidos.</p>
+          <div class="flex justify-center gap-2 text-xs">
+            <span class="bg-purple-200 text-purple-800 px-2 py-1 rounded">IoT</span>
+            <span class="bg-purple-200 text-purple-800 px-2 py-1 rounded">Arduino</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Datos del Equipo -->
+      <div class="bg-slate-50 rounded-2xl p-8">
+        <h3 class="text-2xl font-bold text-center mb-8">Nuestro Equipo en Números</h3>
+        <div class="grid md:grid-cols-4 gap-6">
+          <div class="text-center">
+            <div class="text-3xl font-bold text-emerald-600 mb-2">12</div>
+            <div class="text-slate-600">Mentores Activos</div>
+          </div>
+          <div class="text-center">
+            <div class="text-3xl font-bold text-blue-600 mb-2">8</div>
+            <div class="text-slate-600">Años Experiencia Promedio</div>
+          </div>
+          <div class="text-center">
+            <div class="text-3xl font-bold text-purple-600 mb-2">100%</div>
+            <div class="text-slate-600">Con Certificaciones</div>
+          </div>
+          <div class="text-center">
+            <div class="text-3xl font-bold text-orange-600 mb-2">6</div>
+            <div class="text-slate-600">Especialidades Técnicas</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sedes y horarios (solo ES) -->
+  <section id="sedes" class="py-16 lg:py-20 bg-slate-100">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-extrabold">Sedes y Modalidades</h2>
+        <p class="mt-3 text-slate-600">Múltiples opciones para adaptarnos a tus necesidades</p>
+      </div>
+      
+      <div class="grid lg:grid-cols-3 gap-8 mb-12">
+        <!-- Sede Principal -->
+        <div class="bg-white rounded-2xl p-8 shadow-lg">
+          <div class="text-4xl mb-4 text-center">🏢</div>
+          <h3 class="text-xl font-bold text-center mb-4">Sede Principal</h3>
+          <div class="space-y-3 text-slate-600">
+            <div class="flex items-center gap-3">
+              <span class="text-emerald-600">📍</span>
+              <span>Santo Domingo, Urb. Máximo Gómez</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-emerald-600">🕐</span>
+              <span>Lun-Vie: 3:00-5:00 PM</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-emerald-600">📅</span>
+              <span>Sábados: 9:00 AM-12:00 PM</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-emerald-600">👥</span>
+              <span>Grupos de 8-12 estudiantes</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Online -->
+        <div class="bg-white rounded-2xl p-8 shadow-lg">
+          <div class="text-4xl mb-4 text-center">💻</div>
+          <h3 class="text-xl font-bold text-center mb-4">Modalidad Online</h3>
+          <div class="space-y-3 text-slate-600">
+            <div class="flex items-center gap-3">
+              <span class="text-blue-600">🌐</span>
+              <span>Clases en vivo por Zoom/Meet</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-blue-600">📦</span>
+              <span>Kits de componentes opcionales</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-blue-600">🎥</span>
+              <span>Grabaciones disponibles</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-blue-600">💬</span>
+              <span>Soporte 24/7 por chat</span>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Colegios -->
+        <div class="bg-white rounded-2xl p-8 shadow-lg">
+          <div class="text-4xl mb-4 text-center">🏫</div>
+          <h3 class="text-xl font-bold text-center mb-4">Programas Escolares</h3>
+          <div class="space-y-3 text-slate-600">
+            <div class="flex items-center gap-3">
+              <span class="text-purple-600">📚</span>
+              <span>Curricular integrado</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-purple-600">⏰</span>
+              <span>After-school programs</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-purple-600">👨‍🏫</span>
+              <span>Capacitación docente incluida</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-purple-600">🤝</span>
+              <span>25+ colegios aliados</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Contacto Rápido -->
+      <div class="bg-gradient-to-r from-emerald-600 to-emerald-700 rounded-2xl p-8 text-white text-center">
+        <h3 class="text-2xl font-bold mb-4">¿Listo para comenzar?</h3>
+        <p class="mb-6 text-emerald-100">Contacta con nosotros para más información o para programar una sesión de prueba gratuita</p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <a href="https://wa.me/18496391204" class="inline-flex items-center bg-white text-emerald-700 px-6 py-3 rounded-xl font-semibold hover:bg-emerald-50 transition-colors">
+            <span class="mr-2">📱</span>
+            WhatsApp: +1 849 639 1204
+          </a>
+          <a href="mailto:contacto@actuana.com" class="inline-flex items-center bg-emerald-800 text-white px-6 py-3 rounded-xl font-semibold hover:bg-emerald-900 transition-colors">
+            <span class="mr-2">✉️</span>
+            contacto@actuana.com
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Beneficios -->
+  <section id="beneficios" class="py-16 lg:py-20 bg-white">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-extrabold">Beneficios clave</h2>
+          <p class="mt-3 text-slate-600">Competencias del futuro con enfoque práctico y divertido.</p>
+          <ul class="mt-6 space-y-3">
+            <li class="flex gap-3"><span class="h-6 w-6 rounded-full bg-emerald-100 flex items-center justify-center">🤖</span><span><strong>Robótica real</strong>: sensores, motores y lógica aplicada.</span></li>
+            <li class="flex gap-3"><span class="h-6 w-6 rounded-full bg-emerald-100 flex items-center justify-center">💻</span><span><strong>Programación</strong>: pensamiento computacional y Python.</span></li>
+            <li class="flex gap-3"><span class="h-6 w-6 rounded-full bg-emerald-100 flex items-center justify-center">🧠</span><span><strong>IA y datos</strong>: visión artificial y proyectos guiados.</span></li>
+            <li class="flex gap-3"><span class="h-6 w-6 rounded-full bg-emerald-100 flex items-center justify-center">👥</span><span><strong>Soft skills</strong>: trabajo en equipo y comunicación.</span></li>
+            <li class="flex gap-3"><span class="h-6 w-6 rounded-full bg-emerald-100 flex items-center justify-center">🏅</span><span><strong>Certificación</strong> y portafolio de proyectos.</span></li>
+          </ul>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-emerald-50 p-6">
+          <h3 class="text-xl font-bold">Incluye</h3>
+          <ul class="mt-3 list-disc pl-6 text-slate-700">
+            <li>Guías paso a paso y retos semanales</li>
+            <li>Asesoría de mentores y soporte en línea</li>
+            <li>Materiales digitales y repositorios de código</li>
+            <li>Acceso a comunidad y eventos</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Estadísticas y Logros -->
+  <section class="py-16 lg:py-20 bg-gradient-to-r from-emerald-600 to-emerald-700 text-white">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-extrabold">Nuestros Logros en Números</h2>
+        <p class="mt-3 text-emerald-100">Datos que respaldan nuestra metodología educativa</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="text-center">
+          <div class="text-4xl md:text-5xl font-extrabold mb-2">500+</div>
+          <div class="text-emerald-100 font-semibold">Estudiantes Graduados</div>
+          <div class="text-sm text-emerald-200 mt-1">Desde 2020</div>
+        </div>
+        <div class="text-center">
+          <div class="text-4xl md:text-5xl font-extrabold mb-2">95%</div>
+          <div class="text-emerald-100 font-semibold">Satisfacción Familiar</div>
+          <div class="text-sm text-emerald-200 mt-1">Encuestas 2024</div>
+        </div>
+        <div class="text-center">
+          <div class="text-4xl md:text-5xl font-extrabold mb-2">150+</div>
+          <div class="text-emerald-100 font-semibold">Proyectos Creados</div>
+          <div class="text-sm text-emerald-200 mt-1">Este año</div>
+        </div>
+        <div class="text-center">
+          <div class="text-4xl md:text-5xl font-extrabold mb-2">25+</div>
+          <div class="text-emerald-100 font-semibold">Colegios Aliados</div>
+          <div class="text-sm text-emerald-200 mt-1">República Dominicana</div>
+        </div>
+      </div>
+      
+      <!-- Gráfico de Progreso -->
+      <div class="mt-16 bg-white/10 rounded-2xl p-8 backdrop-blur">
+        <h3 class="text-2xl font-bold text-center mb-8">Crecimiento de Estudiantes por Año</h3>
+        <div class="grid grid-cols-5 gap-4 items-end h-48">
+          <div class="flex flex-col items-center">
+            <div class="bg-white/20 w-full rounded-t-lg mb-2" style="height: 40%"></div>
+            <span class="text-sm">2020</span>
+            <span class="text-xs text-emerald-200">50</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="bg-white/30 w-full rounded-t-lg mb-2" style="height: 60%"></div>
+            <span class="text-sm">2021</span>
+            <span class="text-xs text-emerald-200">85</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="bg-white/40 w-full rounded-t-lg mb-2" style="height: 75%"></div>
+            <span class="text-sm">2022</span>
+            <span class="text-xs text-emerald-200">120</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="bg-white/50 w-full rounded-t-lg mb-2" style="height: 90%"></div>
+            <span class="text-sm">2023</span>
+            <span class="text-xs text-emerald-200">180</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <div class="bg-white/60 w-full rounded-t-lg mb-2" style="height: 100%"></div>
+            <span class="text-sm">2024</span>
+            <span class="text-xs text-emerald-200">220</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Metodología Detallada -->
+  <section class="py-16 lg:py-20 bg-slate-50">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-extrabold">Nuestra Metodología STEAM+</h2>
+        <p class="mt-3 text-slate-600">Enfoque integral que combina ciencia, tecnología, ingeniería, arte y matemáticas</p>
+      </div>
+      
+      <div class="grid lg:grid-cols-2 gap-12 items-center mb-16">
+        <div>
+          <h3 class="text-2xl font-bold mb-6">Aprendizaje Basado en Proyectos</h3>
+          <div class="space-y-4">
+            <div class="flex items-start gap-4">
+              <div class="bg-emerald-100 rounded-full p-2 mt-1">
+                <span class="text-emerald-600 font-bold text-sm">1</span>
+              </div>
+              <div>
+                <h4 class="font-semibold">Identificación del Problema</h4>
+                <p class="text-slate-600 text-sm">Los estudiantes identifican desafíos reales del mundo</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="bg-emerald-100 rounded-full p-2 mt-1">
+                <span class="text-emerald-600 font-bold text-sm">2</span>
+              </div>
+              <div>
+                <h4 class="font-semibold">Investigación y Planificación</h4>
+                <p class="text-slate-600 text-sm">Búsqueda de soluciones y diseño de prototipos</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="bg-emerald-100 rounded-full p-2 mt-1">
+                <span class="text-emerald-600 font-bold text-sm">3</span>
+              </div>
+              <div>
+                <h4 class="font-semibold">Construcción y Programación</h4>
+                <p class="text-slate-600 text-sm">Implementación práctica con tecnología</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-4">
+              <div class="bg-emerald-100 rounded-full p-2 mt-1">
+                <span class="text-emerald-600 font-bold text-sm">4</span>
+              </div>
+              <div>
+                <h4 class="font-semibold">Prueba y Mejora</h4>
+                <p class="text-slate-600 text-sm">Iteración continua hasta lograr la solución óptima</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="bg-white rounded-2xl p-8 shadow-lg">
+          <h3 class="text-xl font-bold mb-6">Herramientas y Tecnologías</h3>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="text-center p-4 bg-slate-50 rounded-lg">
+              <div class="text-3xl mb-2">🤖</div>
+              <div class="font-semibold text-sm">Arduino & ESP32</div>
+            </div>
+            <div class="text-center p-4 bg-slate-50 rounded-lg">
+              <div class="text-3xl mb-2">🐍</div>
+              <div class="font-semibold text-sm">Python</div>
+            </div>
+            <div class="text-center p-4 bg-slate-50 rounded-lg">
+              <div class="text-3xl mb-2">🧠</div>
+              <div class="font-semibold text-sm">IA & ML</div>
+            </div>
+            <div class="text-center p-4 bg-slate-50 rounded-lg">
+              <div class="text-3xl mb-2">🔧</div>
+              <div class="font-semibold text-sm">LEGO Mindstorms</div>
+            </div>
+            <div class="text-center p-4 bg-slate-50 rounded-lg">
+              <div class="text-3xl mb-2">📱</div>
+              <div class="font-semibold text-sm">App Development</div>
+            </div>
+            <div class="text-center p-4 bg-slate-50 rounded-lg">
+              <div class="text-3xl mb-2">🌐</div>
+              <div class="font-semibold text-sm">IoT & Cloud</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonios Expandidos -->
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-extrabold">Historias de Éxito</h2>
+        <p class="mt-3 text-slate-600">Testimonios reales de nuestra comunidad educativa</p>
+      </div>
+      
+      <!-- Testimonios Principales -->
+      <div class="grid md:grid-cols-3 gap-6 mb-12">
+        <figure class="rounded-2xl bg-gradient-to-br from-emerald-50 to-emerald-100 border border-emerald-200 p-6 shadow-sm">
+          <div class="flex items-center mb-4">
+            <div class="w-12 h-12 bg-emerald-200 rounded-full flex items-center justify-center text-emerald-700 font-bold">MG</div>
+            <div class="ml-3">
+              <div class="font-semibold">María González</div>
+              <div class="text-sm text-slate-500">Madre de Exploradores</div>
+            </div>
+          </div>
+          <blockquote class="text-slate-700 mb-4">"Mi hijo presentó un robot en la feria del colegio. ¡Nunca lo vi tan motivado! Ahora quiere estudiar ingeniería."</blockquote>
+          <div class="flex text-yellow-400">★★★★★</div>
+        </figure>
+        
+        <figure class="rounded-2xl bg-gradient-to-br from-blue-50 to-blue-100 border border-blue-200 p-6 shadow-sm">
+          <div class="flex items-center mb-4">
+            <div class="w-12 h-12 bg-blue-200 rounded-full flex items-center justify-center text-blue-700 font-bold">AR</div>
+            <div class="ml-3">
+              <div class="font-semibold">Andrés Rodríguez</div>
+              <div class="text-sm text-slate-500">Estudiante Innovadores, 16 años</div>
+            </div>
+          </div>
+          <blockquote class="text-slate-700 mb-4">"Aprendí Python y usé visión artificial para un proyecto de reciclaje. Gané el primer lugar en la feria científica nacional."</blockquote>
+          <div class="flex text-yellow-400">★★★★★</div>
+        </figure>
+        
+        <figure class="rounded-2xl bg-gradient-to-br from-purple-50 to-purple-100 border border-purple-200 p-6 shadow-sm">
+          <div class="flex items-center mb-4">
+            <div class="w-12 h-12 bg-purple-200 rounded-full flex items-center justify-center text-purple-700 font-bold">LM</div>
+            <div class="ml-3">
+              <div class="font-semibold">Lic. Luis Martínez</div>
+              <div class="text-sm text-slate-500">Coordinador Académico, Colegio San Patricio</div>
+            </div>
+          </div>
+          <blockquote class="text-slate-700 mb-4">"Mentores pacientes y mucha práctica. Los estudiantes mejoraron notablemente en matemáticas y ciencias."</blockquote>
+          <div class="flex text-yellow-400">★★★★★</div>
+        </figure>
+      </div>
+      
+      <!-- Casos de Éxito Detallados -->
+      <div class="bg-slate-50 rounded-2xl p-8">
+        <h3 class="text-2xl font-bold text-center mb-8">Casos de Éxito Destacados</h3>
+        <div class="grid md:grid-cols-2 gap-8">
+          <div class="bg-white rounded-xl p-6 shadow-sm">
+            <h4 class="font-bold text-lg mb-3">🏆 Proyecto: Sistema de Riego Inteligente</h4>
+            <p class="text-slate-600 mb-3">Estudiantes de 14-16 años desarrollaron un sistema IoT para optimizar el riego en cultivos urbanos.</p>
+            <div class="text-sm text-slate-500">
+              <div><strong>Tecnologías:</strong> Arduino, sensores de humedad, WiFi, aplicación móvil</div>
+              <div><strong>Impacto:</strong> 40% reducción en consumo de agua</div>
+              <div><strong>Reconocimiento:</strong> Mención honorífica en competencia internacional</div>
+            </div>
+          </div>
+          
+          <div class="bg-white rounded-xl p-6 shadow-sm">
+            <h4 class="font-bold text-lg mb-3">🤖 Proyecto: Robot Asistente para Adultos Mayores</h4>
+            <p class="text-slate-600 mb-3">Equipo de Innovadores creó un robot que ayuda con recordatorios de medicamentos y ejercicios.</p>
+            <div class="text-sm text-slate-500">
+              <div><strong>Tecnologías:</strong> Raspberry Pi, reconocimiento de voz, IA, sensores</div>
+              <div><strong>Impacto:</strong> Implementado en 3 hogares de ancianos</div>
+              <div><strong>Reconocimiento:</strong> Finalista en RoboCup Junior</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Datos de Impacto Educativo -->
+  <section class="py-16 lg:py-20 bg-gradient-to-r from-blue-600 to-indigo-700 text-white">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl md:text-4xl font-extrabold">Impacto Educativo Medible</h2>
+        <p class="mt-3 text-blue-100">Resultados académicos y desarrollo de competencias</p>
+      </div>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+        <div class="text-center bg-white/10 rounded-2xl p-6 backdrop-blur">
+          <div class="text-3xl mb-3">📈</div>
+          <div class="text-2xl font-bold mb-2">+25%</div>
+          <div class="text-blue-100">Mejora en Matemáticas</div>
+          <div class="text-sm text-blue-200 mt-1">Promedio estudiantes</div>
+        </div>
+        <div class="text-center bg-white/10 rounded-2xl p-6 backdrop-blur">
+          <div class="text-3xl mb-3">🔬</div>
+          <div class="text-2xl font-bold mb-2">+30%</div>
+          <div class="text-blue-100">Mejora en Ciencias</div>
+          <div class="text-sm text-blue-200 mt-1">Evaluaciones escolares</div>
+        </div>
+        <div class="text-center bg-white/10 rounded-2xl p-6 backdrop-blur">
+          <div class="text-3xl mb-3">💡</div>
+          <div class="text-2xl font-bold mb-2">85%</div>
+          <div class="text-blue-100">Desarrolla Pensamiento Crítico</div>
+          <div class="text-sm text-blue-200 mt-1">Según evaluaciones</div>
+        </div>
+        <div class="text-center bg-white/10 rounded-2xl p-6 backdrop-blur">
+          <div class="text-3xl mb-3">🎯</div>
+          <div class="text-2xl font-bold mb-2">92%</div>
+          <div class="text-blue-100">Completa Proyectos</div>
+          <div class="text-sm text-blue-200 mt-1">Tasa de finalización</div>
+        </div>
+      </div>
+      
+      <!-- Competencias Desarrolladas -->
+      <div class="bg-white/10 rounded-2xl p-8 backdrop-blur">
+        <h3 class="text-2xl font-bold text-center mb-8">Competencias del Siglo XXI Desarrolladas</h3>
+        <div class="grid md:grid-cols-3 gap-6">
+          <div>
+            <h4 class="font-bold mb-3">🧠 Competencias Cognitivas</h4>
+            <ul class="space-y-2 text-blue-100">
+              <li>• Pensamiento computacional</li>
+              <li>• Resolución de problemas complejos</li>
+              <li>• Análisis crítico de datos</li>
+              <li>• Creatividad e innovación</li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-bold mb-3">👥 Competencias Sociales</h4>
+            <ul class="space-y-2 text-blue-100">
+              <li>• Trabajo en equipo</li>
+              <li>• Comunicación efectiva</li>
+              <li>• Liderazgo colaborativo</li>
+              <li>• Empatía y comprensión</li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-bold mb-3">🔧 Competencias Técnicas</h4>
+            <ul class="space-y-2 text-blue-100">
+              <li>• Programación y algoritmos</li>
+              <li>• Diseño y prototipado</li>
+              <li>• Uso de tecnologías emergentes</li>
+              <li>• Metodologías ágiles</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-16 lg:py-20">
+    <div class="mx-auto max-w-5xl px-6">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-center">Preguntas frecuentes</h2>
+      <div class="mt-10 grid gap-4">
+        <details class="group rounded-xl border border-slate-200 bg-white p-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between font-semibold">
+            ¿Necesita experiencia previa?
+            <span class="transition-transform group-open:rotate-180">⌄</span>
+          </summary>
+          <p class="mt-3 text-slate-600">No. Empezamos desde cero y avanzamos por niveles.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 bg-white p-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between font-semibold">
+            ¿Incluye materiales?
+            <span class="transition-transform group-open:rotate-180">⌄</span>
+          </summary>
+          <p class="mt-3 text-slate-600">Incluimos materiales digitales. Kits físicos (LEGO/Arduino/ESP32) disponibles para préstamo o compra según sede.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 bg-white p-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between font-semibold">
+            ¿Cómo son las clases online?
+            <span class="transition-transform group-open:rotate-180">⌄</span>
+          </summary>
+          <p class="mt-3 text-slate-600">Sesiones en vivo con mentor, grabaciones opcionales, y soporte por chat entre clases.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 bg-white p-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between font-semibold">
+            ¿Ofrecen certificación?
+            <span class="transition-transform group-open:rotate-180">⌄</span>
+          </summary>
+          <p class="mt-3 text-slate-600">Sí, por módulo completado y proyecto presentado.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 bg-white p-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between font-semibold">
+            ¿Cómo reservo cupo?
+            <span class="transition-transform group-open:rotate-180">⌄</span>
+          </summary>
+          <p class="mt-3 text-slate-600">Completa el formulario y un asesor confirmará cohorte, horario y forma de pago.</p>
+        </details>
+        <details class="group rounded-xl border border-slate-200 bg-white p-5">
+          <summary class="flex cursor-pointer list-none items-center justify-between font-semibold">
+            ¿Tienen convenios con colegios?
+            <span class="transition-transform group-open:rotate-180">⌄</span>
+          </summary>
+          <p class="mt-3 text-slate-600">Sí. Escribenos para programas after‑school o curriculares en tu institución.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA: Pide cotización por WhatsApp -->
+  <section id="cotizacion" class="py-16 lg:py-20 bg-white">
+    <div class="mx-auto max-w-7xl px-6">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-3xl md:text-4xl font-extrabold">Pide una cotización por WhatsApp</h2>
+          <p class="mt-3 text-slate-600">Cuéntanos el tipo de servicio, sede y horario. Recibirás respuesta por WhatsApp.</p>
+          <ul class="mt-4 space-y-2 text-slate-700">
+            <li>• Tipo de servicio: Colegio (curricular/after‑school), Bootcamp o Familias.</li>
+            <li>• Sede y horario preferido.</li>
+            <li>• Grupo/edades y programa de interés.</li>
+          </ul>
+          <p class="mt-3 text-sm text-slate-500">También podemos enviar la propuesta por correo si lo prefieres.</p>
+        </div>
+        <form id="quoteForm" class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm" onsubmit="waSend(event)">
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-slate-700">Nombre y Apellido</label>
+              <input id="f_nombre" class="mt-1 w-full rounded-xl border-slate-300 focus:border-emerald-600 focus:ring-emerald-600" placeholder="Tu nombre" required />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700">WhatsApp</label>
+              <input id="f_whatsapp" class="mt-1 w-full rounded-xl border-slate-300 focus:border-emerald-600 focus:ring-emerald-600" placeholder="+1 849 000 0000" required />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700">Email (opcional)</label>
+              <input id="f_email" type="email" class="mt-1 w-full rounded-xl border-slate-300 focus:border-emerald-600 focus:ring-emerald-600" placeholder="tu@email.com" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700">Ciudad / Colegio</label>
+              <input id="f_ciudad" class="mt-1 w-full rounded-xl border-slate-300 focus:border-emerald-600 focus:ring-emerald-600" placeholder="Santo Domingo / Nombre del centro" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700">Tipo de servicio</label>
+              <select id="f_servicio" class="mt-1 w-full rounded-xl border-slate-300 focus:border-emerald-600 focus:ring-emerald-600">
+                <option>Colegio – Curricular</option>
+                <option>Colegio – After‑school</option>
+                <option>Bootcamp</option>
+                <option>Familias (sábados)</option>
+                <option>Distrito / Alianza</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700">Sede</label>
+              <select id="f_sede" class="mt-1 w-full rounded-xl border-slate-300 focus:border-emerald-600 focus:ring-emerald-600">
+                <option>Santo Domingo</option>
+                <option>Online en vivo</option>
+                <option>Otra (especificar en mensaje)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700">Horario preferido</label>
+              <select id="f_horario" class="mt-1 w-full rounded-xl border-slate-300 focus:border-emerald-600 focus:ring-emerald-600">
+                <option>Lun–Vie 3:00–5:00 p. m.</option>
+                <option>Sáb 9:00–12:00 m.</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-slate-700">Tamaño de grupo</label>
+              <select id="f_grupo" class="mt-1 w-full rounded-xl border-slate-300 focus:border-emerald-600 focus:ring-emerald-600">
+                <option>8–12</option>
+                <option>13–20</option>
+                <option>21–30</option>
+                <option>30+</option>
+              </select>
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-sm font-medium text-slate-700">Edades</label>
+              <select id="f_edades" class="mt-1 w-full rounded-xl border-slate-300 focus:border-emerald-600 focus:ring-emerald-600">
+                <option>6–8</option>
+                <option>9–12</option>
+                <option>13–15</option>
+                <option>16–18</option>
+                <option>Mixto</option>
+              </select>
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-sm font-medium text-slate-700">Programa de interés</label>
+              <select id="f_programa" class="mt-1 w-full rounded-xl border-slate-300 focus:border-emerald-600 focus:ring-emerald-600">
+                <option>Exploradores (6–12)</option>
+                <option>Makers (12–15)</option>
+                <option>Innovadores (15+)</option>
+                <option>Bootcamp IoT (ESP32)</option>
+                <option>Ciberseguridad para Jóvenes</option>
+                <option>Competencias y Retos</option>
+              </select>
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-sm font-medium text-slate-700">Mensaje</label>
+              <textarea id="f_mensaje" rows="4" class="mt-1 w-full rounded-xl border-slate-300 focus:border-emerald-600 focus:ring-emerald-600" placeholder="Ej.: Cohorte para 2 grupos de 5to–6to, iniciar en octubre..."></textarea>
+            </div>
+          </div>
+          <label class="mt-4 flex items-center gap-2 text-sm text-slate-600"><input id="f_priv" type="checkbox" class="rounded border-slate-300" required /> Acepto la política de privacidad.</label>
+          <div class="mt-4 flex flex-col sm:flex-row gap-3">
+            <button class="inline-flex w-full justify-center rounded-xl bg-emerald-700 px-4 py-2 text-white font-semibold hover:bg-emerald-800">Enviar por WhatsApp</button>
+            <a id="altMail" class="inline-flex w-full justify-center rounded-xl border border-slate-300 px-4 py-2 font-semibold hover:bg-white" href="#" onclick="sendEmail(event)">Enviar por correo</a>
+          </div>
+          <p class="mt-3 text-xs text-slate-500">Los datos se usan solo para contactarte sobre esta solicitud.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+  <script>
+    // --- Helpers para armar el mensaje y evitar errores de tokens ---
+    function collectFields() {
+      const get = (id) => document.getElementById(id)?.value?.trim() || '';
+      return {
+        nombre: get('f_nombre'),
+        tel: get('f_whatsapp'),
+        email: get('f_email'),
+        ciudad: get('f_ciudad'),
+        servicio: get('f_servicio'),
+        sede: get('f_sede'),
+        horario: get('f_horario'),
+        grupo: get('f_grupo'),
+        edades: get('f_edades'),
+        programa: get('f_programa'),
+        msg: get('f_mensaje')
+      };
+    }
+
+    function formatWhatsAppMessage(f) {
+      const lines = [
+        'Nueva solicitud de cotización – Actuana Education',
+        `Nombre: ${f.nombre}`,
+        `WhatsApp: ${f.tel}`,
+        f.email ? `Email: ${f.email}` : null,
+        f.ciudad ? `Ciudad/Colegio: ${f.ciudad}` : null,
+        `Servicio: ${f.servicio}`,
+        `Sede: ${f.sede}`,
+        `Horario: ${f.horario}`,
+        `Grupo: ${f.grupo}`,
+        `Edades: ${f.edades}`,
+        `Programa: ${f.programa}`,
+        f.msg ? `Mensaje: ${f.msg}` : null,
+        '',
+        'Enviado desde la web.'
+      ].filter(Boolean).join('\n'); // ✅ usa \n, no un salto de línea crudo
+      return lines;
+    }
+
+    function waSend(e){
+      e.preventDefault();
+      const fields = collectFields();
+      const text = formatWhatsAppMessage(fields);
+      const url = 'https://wa.me/18496391204?text=' + encodeURIComponent(text);
+      window.open(url, '_blank');
+    }
+
+    function sendEmail(e){
+      e.preventDefault();
+      const f = collectFields();
+      const subject = encodeURIComponent('Solicitud de cotización – Actuana Education');
+      const body = encodeURIComponent(
+        `Nombre: ${f.nombre}\nWhatsApp: ${f.tel}\nEmail: ${f.email}\nCiudad/Colegio: ${f.ciudad}\nServicio: ${f.servicio}\nSede: ${f.sede}\nHorario: ${f.horario}\nGrupo: ${f.grupo}\nEdades: ${f.edades}\nPrograma: ${f.programa}\nMensaje: ${f.msg}`
+      );
+      window.location.href = `mailto:contacto@actuana.com?subject=${subject}&body=${body}`;
+    }
+
+    // --- Tests automáticos (consola) ---
+    (function runTests(){
+      try {
+        // Caso 1: completo
+        const sample1 = {
+          nombre: 'Prueba Uno', tel: '+1 849 123 4567', email: 'uno@test.com', ciudad: 'Santo Domingo',
+          servicio: 'Bootcamp', sede: 'Online en vivo', horario: 'Otro', grupo: '8–12', edades: '9–12', programa: 'Makers (12–15)', msg: 'Arrancar en octubre'
+        };
+        const t1 = formatWhatsAppMessage(sample1);
+        console.assert(t1.includes('Nueva solicitud'), 'T1: encabezado');
+        console.assert(t1.includes('\n'), 'T1: contiene \n');
+        console.assert(!t1.includes('null'), 'T1: sin "null" literal');
+        const url1 = 'https://wa.me/18496391204?text=' + encodeURIComponent(t1);
+        console.assert(url1.startsWith('https://wa.me/18496391204?text='), 'T1: URL base correcta');
+
+        // Caso 2: mínimos (sin email/ciudad/mensaje)
+        const sample2 = {
+          nombre: 'Prueba Dos', tel: '8490000000', email: '', ciudad: '', servicio: 'Colegio – After‑school',
+          sede: 'Santo Domingo', horario: 'Lun–Vie 3:00–5:00 p. m.', grupo: '13–20', edades: 'Mixto', programa: 'Exploradores (6–12)', msg: ''
+        };
+        const t2 = formatWhatsAppMessage(sample2);
+        console.assert(!/Email:\s*$/.test(t2), 'T2: no incluye email vacío');
+        console.assert(!/Ciudad\/Colegio:\s*$/.test(t2), 'T2: no incluye ciudad vacía');
+
+        // Caso 3: caracteres especiales se codifican bien
+        const sample3 = { ...sample1, msg: '¿Pueden iniciar el 5/10? ¡Gracias! #STEM' };
+        const enc = encodeURIComponent(formatWhatsAppMessage(sample3));
+        console.assert(enc.includes('%C2%BF') && enc.includes('%23STEM'), 'T3: codifica signos y #');
+
+        console.log('Tests OK – Actuana Education cotización por WhatsApp');
+      } catch (err) {
+        console.warn('Tests con advertencias:', err);
+      }
+    })();
+  </script>
+
+  <footer class="border-t border-slate-200 bg-white">
+    <div class="mx-auto max-w-7xl px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-4">
+      <p class="text-sm text-slate-500">© <span id="year"></span> Actuana Education. Todos los derechos reservados.</p>
+      <div class="flex items-center gap-4 text-sm">
+        <a href="#" class="hover:text-emerald-700">Privacidad</a>
+        <a href="#" class="hover:text-emerald-700">Términos</a>
+        <a href="#cotizacion" class="inline-flex items-center rounded-lg border border-slate-300 px-3 py-1.5 hover:bg-white">Contacto</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

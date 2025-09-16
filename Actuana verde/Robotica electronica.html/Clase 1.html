@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misión Iluminar: Aventura Electrónica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Slate & Indigo -->
+    <!-- Application Structure Plan: A single-page, vertically scrolling application structured into 7 interactive 'phases' mirroring the lesson plan. A sticky top navigation allows users to jump between phases. This narrative, step-by-step flow turns the lesson into an engaging 'mission', guiding the user from mystery to mastery. Interactions include a calculator, an interactive circuit diagram builder, and challenge cards to make learning active, not passive. -->
+    <!-- Visualization & Content Choices: Phase 1 (Motivation): CSS animation of a 'burnt' LED to create an engaging hook. Phase 2 (Components): Interactive cards (HTML/CSS) for organized info. Phase 3 (Ohm's Law): Integrated JS calculator for practical application. Phase 4 (Assembly): Step-by-step interactive circuit diagram built with styled HTML divs on a CSS grid, highlighting connections on user action. This is more intuitive than a static image. Phase 6 (Challenges): Clickable cards revealing new problems, promoting exploration. All visuals built with HTML/CSS/Unicode, confirming NO SVG/Mermaid. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+        }
+        .phase-nav-item {
+            transition: all 0.3s ease;
+            border-bottom: 4px solid transparent;
+        }
+        .phase-nav-item.active {
+            border-bottom-color: #4f46e5;
+            color: #1e293b;
+            transform: translateY(-2px);
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #4f46e5, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        @keyframes pop {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: pop 0.5s ease-out forwards;
+        }
+        .component-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+        .step-highlight {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .circuit-node {
+            transition: all 0.3s ease;
+            box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.7);
+        }
+        .circuit-node-active {
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.7);
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <header class="bg-white/80 backdrop-blur-lg sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-4">
+            <ul id="phase-nav" class="flex items-center justify-center space-x-2 md:space-x-6 overflow-x-auto py-2">
+                <li><a href="#phase1" class="phase-nav-item font-bold text-slate-500 hover:text-slate-900 p-3 text-sm md:text-base">1. Misterio</a></li>
+                <li><a href="#phase2" class="phase-nav-item font-bold text-slate-500 hover:text-slate-900 p-3 text-sm md:text-base">2. Equipo</a></li>
+                <li><a href="#phase3" class="phase-nav-item font-bold text-slate-500 hover:text-slate-900 p-3 text-sm md:text-base">3. Secreto</a></li>
+                <li><a href="#phase4" class="phase-nav-item font-bold text-slate-500 hover:text-slate-900 p-3 text-sm md:text-base">4. Montaje</a></li>
+                <li><a href="#phase5" class="phase-nav-item font-bold text-slate-500 hover:text-slate-900 p-3 text-sm md:text-base">5. Detective</a></li>
+                <li><a href="#phase6" class="phase-nav-item font-bold text-slate-500 hover:text-slate-900 p-3 text-sm md:text-base">6. Desafío</a></li>
+                <li><a href="#phase7" class="phase-nav-item font-bold text-slate-500 hover:text-slate-900 p-3 text-sm md:text-base">7. Conclusión</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-4 py-8 md:py-12">
+
+        <!-- Fase 1: El Despertar de la Curiosidad -->
+        <section id="phase1" class="min-h-screen flex flex-col items-center justify-center text-center">
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight">Misión <span class="gradient-text">Iluminar</span></h1>
+            <p class="mt-4 text-lg md:text-xl text-slate-600 max-w-2xl">Una aventura electrónica para convertirte en un Maestro de la Luz.</p>
+            <div class="my-12">
+                <p class="font-semibold text-lg mb-4 text-indigo-700">ESCENA DEL CRIMEN</p>
+                <div class="flex items-center justify-center space-x-4">
+                     <div class="text-6xl">🔋</div>
+                     <div class="text-3xl font-bold text-slate-400 animate-pulse">→</div>
+                     <div class="text-6xl transform -rotate-45 opacity-50">💡</div>
+                     <div class="text-3xl font-bold text-slate-400">=</div>
+                     <div class="text-6xl relative">
+                        <span class="opacity-20">💡</span>
+                        <span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-5xl text-red-600 font-extrabold">X</span>
+                     </div>
+                </div>
+                <p class="mt-6 text-2xl font-bold text-slate-800">¡Un LED-cidio!</p>
+                <p class="mt-2 text-slate-600 max-w-lg">Nuestra misión es descubrir por qué este pequeño LED no sobrevivió y cómo podemos encenderlo de forma segura.</p>
+            </div>
+            <a href="#phase2" class="bg-indigo-600 text-white font-bold text-lg px-8 py-4 rounded-full shadow-lg hover:bg-indigo-700 transform hover:scale-105 transition-all duration-300">
+                Aceptar la Misión
+            </a>
+        </section>
+
+        <!-- Fase 2: Conociendo a los Protagonistas -->
+        <section id="phase2" class="py-20">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold">Fase 2: El Equipo de la Misión</h2>
+                <p class="mt-2 text-lg text-slate-600">Conoce a los protagonistas de nuestra aventura eléctrica.</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white p-6 rounded-2xl shadow-lg transition-all duration-300 component-card">
+                    <div class="text-5xl mb-4">🔋</div>
+                    <h3 class="text-2xl font-bold">La Pila de 9V</h3>
+                    <p class="mt-2 text-slate-600"><strong>Rol:</strong> La Fuente de Poder. Es el motor de un auto de carreras, con muchísima potencia (voltaje) lista para ser liberada.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-lg transition-all duration-300 component-card">
+                    <div class="text-5xl mb-4">💡</div>
+                    <h3 class="text-2xl font-bold">El LED</h3>
+                    <p class="mt-2 text-slate-600"><strong>Rol:</strong> El Héroe de Luz. Nuestro piloto estrella. Es brillante pero delicado. La patilla larga (+) es la entrada, la corta (-) la salida.</p>
+                </div>
+                 <div class="bg-white p-6 rounded-2xl shadow-lg transition-all duration-300 component-card">
+                    <div class="text-5xl mb-4">🛡️</div>
+                    <h3 class="text-2xl font-bold">La Resistencia</h3>
+                    <p class="mt-2 text-slate-600"><strong>Rol:</strong> El Guardián. Es el freno que protege a nuestro piloto, reduciendo la potencia del motor a un nivel seguro.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-lg transition-all duration-300 component-card">
+                    <div class="text-5xl mb-4">🕹️</div>
+                    <h3 class="text-2xl font-bold">El Protoboard</h3>
+                    <p class="mt-2 text-slate-600"><strong>Rol:</strong> El Campo de Pruebas. Nuestro LEGO para circuitos, que nos permite conectar y desconectar componentes fácilmente.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fase 3: El Secreto del Guardián -->
+        <section id="phase3" class="py-20 bg-white rounded-3xl shadow-xl">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold">Fase 3: El Secreto del Guardián</h2>
+                <p class="mt-2 text-lg text-slate-600">Descubre la fórmula mágica para proteger a nuestro Héroe de Luz.</p>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="text-center">
+                    <h3 class="text-2xl font-semibold mb-4">El Triángulo Mágico: Ley de Ohm</h3>
+                    <div class="inline-block bg-slate-100 p-8 rounded-2xl border-2 border-slate-200">
+                        <div class="text-4xl font-bold text-center">V</div>
+                        <div class="h-1 w-24 bg-indigo-500 my-2 mx-auto"></div>
+                        <div class="flex items-center justify-center space-x-4 text-4xl font-bold">
+                            <span>I</span>
+                            <span>×</span>
+                            <span>R</span>
+                        </div>
+                    </div>
+                     <p class="mt-4 max-w-md mx-auto text-slate-600">Esta ley nos dice cómo se relacionan el Voltaje (V), la Corriente (I) y la Resistencia (R). Con ella, calcularemos el "freno" exacto que necesitamos.</p>
+                </div>
+                <div class="bg-indigo-600 text-white p-8 rounded-2xl shadow-2xl">
+                    <h3 class="text-2xl font-bold text-center mb-6">Herramienta de Detective</h3>
+                     <form id="ohm-form" class="space-y-4">
+                        <div>
+                            <label for="sourceVoltage" class="block text-sm font-medium text-indigo-200 mb-1">⚡ Voltaje de la Fuente (V)</label>
+                            <input type="number" id="sourceVoltage" value="9" step="0.1" class="w-full bg-indigo-700/80 rounded-lg p-3 text-lg focus:outline-none focus:ring-4 focus:ring-indigo-300 transition" required>
+                        </div>
+                        <div>
+                            <label for="ledVoltage" class="block text-sm font-medium text-indigo-200 mb-1">💡 Voltaje del LED (V)</label>
+                            <input type="number" id="ledVoltage" value="2" step="0.1" class="w-full bg-indigo-700/80 rounded-lg p-3 text-lg focus:outline-none focus:ring-4 focus:ring-indigo-300 transition" required>
+                        </div>
+                        <div>
+                            <label for="ledCurrent" class="block text-sm font-medium text-indigo-200 mb-1">🚗 Corriente del LED (mA)</label>
+                            <input type="number" id="ledCurrent" value="20" class="w-full bg-indigo-700/80 rounded-lg p-3 text-lg focus:outline-none focus:ring-4 focus:ring-indigo-300 transition" required>
+                        </div>
+                        <button type="submit" class="w-full bg-white text-indigo-600 font-bold text-lg py-3 rounded-lg shadow-lg hover:bg-indigo-100 transform hover:scale-105 transition">
+                            Calcular Resistencia
+                        </button>
+                    </form>
+                    <div id="result-container" class="mt-6 text-center opacity-0 transition-opacity duration-500">
+                        <p class="text-indigo-200">Resistencia necesaria:</p>
+                        <p id="result-value" class="text-5xl font-bold mt-1"></p>
+                        <p id="commercial-value" class="text-yellow-300 mt-1"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fase 4: ¡Manos a la Obra! -->
+        <section id="phase4" class="py-20">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold">Fase 4: ¡Manos a la Obra!</h2>
+                <p class="mt-2 text-lg text-slate-600">Sigue el mapa para construir tu circuito y darle vida al LED.</p>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-12 items-start">
+                <div id="steps-container">
+                    <div id="step-1" class="p-6 bg-white rounded-lg shadow-md step-highlight">
+                        <h3 class="font-bold text-xl text-indigo-600">Paso 1: Colocar el LED</h3>
+                        <p class="text-slate-600 mt-1">Inserta el LED en el protoboard. Asegúrate de que cada patilla esté en una fila numerada diferente.</p>
+                    </div>
+                     <div id="step-2" class="p-6 bg-white rounded-lg shadow-md mt-4 opacity-50 step-highlight">
+                        <h3 class="font-bold text-xl text-indigo-600">Paso 2: Conectar el Guardián</h3>
+                        <p class="text-slate-600 mt-1">Conecta la resistencia. Una de sus patillas debe ir en la misma fila que la patilla larga (+) del LED.</p>
+                    </div>
+                    <div id="step-3" class="p-6 bg-white rounded-lg shadow-md mt-4 opacity-50 step-highlight">
+                        <h3 class="font-bold text-xl text-indigo-600">Paso 3: Cable de Poder</h3>
+                        <p class="text-slate-600 mt-1">Usa un cable para conectar la otra patilla de la resistencia a la línea positiva (+) del protoboard.</p>
+                    </div>
+                    <div id="step-4" class="p-6 bg-white rounded-lg shadow-md mt-4 opacity-50 step-highlight">
+                        <h3 class="font-bold text-xl text-indigo-600">Paso 4: Cable a Tierra</h3>
+                        <p class="text-slate-600 mt-1">Usa otro cable para conectar la patilla corta (-) del LED a la línea negativa (-) del protoboard.</p>
+                    </div>
+                     <div id="step-5" class="p-6 bg-white rounded-lg shadow-md mt-4 opacity-50 step-highlight">
+                        <h3 class="font-bold text-xl text-indigo-600">Paso 5: ¡Energía!</h3>
+                        <p class="text-slate-600 mt-1">Conecta el cable rojo de la pila al positivo (+) y el negro al negativo (-). ¡Deberías tener luz!</p>
+                    </div>
+                    <div class="mt-6 flex space-x-4">
+                        <button id="prev-step" class="w-1/2 bg-slate-200 text-slate-700 font-bold py-3 rounded-lg hover:bg-slate-300 transition disabled:opacity-50 disabled:cursor-not-allowed">Anterior</button>
+                        <button id="next-step" class="w-1/2 bg-indigo-600 text-white font-bold py-3 rounded-lg hover:bg-indigo-700 transition">Siguiente</button>
+                    </div>
+                </div>
+                 <div class="bg-white p-6 rounded-2xl shadow-lg sticky top-24">
+                    <h3 class="text-center font-bold text-xl mb-4">Diagrama Interactivo</h3>
+                    <div class="bg-slate-100 p-4 rounded-lg grid grid-cols-10 gap-2 items-center justify-center">
+                        <!-- Positive Rail -->
+                        <div class="col-span-1 text-2xl text-center text-red-500 font-bold">+</div>
+                        <div class="col-span-9 h-4 bg-red-200 rounded-full" id="positive-rail"></div>
+                        
+                        <!-- Circuit elements -->
+                        <div class="col-start-2 circuit-node" id="node-res-pos"></div>
+                        <div class="h-1 bg-slate-400 w-full col-span-2"></div>
+                        <div class="circuit-node" id="node-res-led"></div>
+                        <div class="col-span-6"></div>
+
+                        <div class="col-start-4 text-2xl text-center circuit-node" id="node-led">💡</div>
+
+                        <div class="col-start-4 circuit-node" id="node-led-neg"></div>
+                        <div class="h-1 bg-slate-400 w-full col-span-2"></div>
+                        <div class="circuit-node" id="node-neg-gnd"></div>
+                        <div class="col-span-4"></div>
+
+                        <!-- Negative Rail -->
+                         <div class="col-span-1 text-2xl text-center text-blue-500 font-bold">-</div>
+                        <div class="col-span-9 h-4 bg-blue-200 rounded-full" id="negative-rail"></div>
+                    </div>
+                    <p id="diagram-text" class="text-center mt-4 text-indigo-700 font-semibold h-6"></p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Fase 5: Modo Detective -->
+        <section id="phase5" class="py-20 bg-slate-800 text-white rounded-3xl shadow-xl">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold">Fase 5: Modo Detective</h2>
+                <p class="mt-2 text-lg text-slate-300">Usa tu multímetro para verificar que la teoría y la práctica coinciden.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8 text-center">
+                <div class="bg-slate-700 p-6 rounded-xl">
+                    <h3 class="text-2xl font-bold text-cyan-300">Misión 1: Verificar Voltaje</h3>
+                    <p class="mt-2 text-slate-300">Pon el multímetro en Voltaje DC (V--). Mide el voltaje en los extremos del LED y de la resistencia. ¡La suma de ambos debería ser casi 9V!</p>
+                    <p class="mt-4 text-4xl font-bold">V<sub class="text-xl">LED</sub> + V<sub class="text-xl">R</sub> ≈ 9V</p>
+                </div>
+                <div class="bg-slate-700 p-6 rounded-xl">
+                    <h3 class="text-2xl font-bold text-cyan-300">Misión 2: Medir Corriente</h3>
+                    <p class="mt-2 text-slate-300">Pon el multímetro en Corriente DC (mA). Abre el circuito y mide en serie. ¿El resultado es cercano al que calculaste en la Fase 3?</p>
+                    <p class="mt-4 text-4xl font-bold">I<sub class="text-xl">medida</sub> ≈ 20mA</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fase 6: El Desafío de Iluminación -->
+        <section id="phase6" class="py-20">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold">Fase 6: El Desafío de Iluminación</h2>
+                <p class="mt-2 text-lg text-slate-600">Aplica lo aprendido con estos retos creativos.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-2xl shadow-lg border-t-4 border-indigo-500">
+                    <h3 class="text-2xl font-bold">Reto 1: Más Luz</h3>
+                    <p class="mt-2 text-slate-600">¿Cómo encenderías dos LEDs al mismo tiempo? Inténtalo en serie (uno tras otro) y en paralelo (en ramas separadas). ¿Qué pasa con el brillo? ¡Usa la calculadora para encontrar la nueva resistencia!</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-lg border-t-4 border-purple-500">
+                    <h3 class="text-2xl font-bold">Reto 2: Código Secreto</h3>
+                    <p class="mt-2 text-slate-600">Las resistencias tienen un código de colores. Investiga en internet qué significan las bandas de colores de tu guardián. ¿Coincide con el valor que calculaste? ¡Es un mensaje secreto!</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-lg border-t-4 border-pink-500">
+                    <h3 class="text-2xl font-bold">Reto 3: El Interruptor</h3>
+                    <p class="mt-2 text-slate-600">Si tienes un pulsador, añádelo al circuito. ¿Dónde deberías colocarlo para poder encender y apagar el LED a voluntad? ¡Conviértete en el maestro del interruptor!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fase 7: Conclusión de la Misión -->
+        <section id="phase7" class="py-20 text-center">
+            <div class="bg-white p-12 rounded-3xl shadow-2xl max-w-3xl mx-auto">
+                <div class="text-6xl mb-4">🏆</div>
+                <h2 class="text-4xl font-extrabold gradient-text">¡Misión Cumplida!</h2>
+                <p class="mt-4 text-lg text-slate-600">¡Felicidades! Has resuelto el misterio del LED-cidio, has dominado la Ley de Ohm y has construido tu primer circuito. Oficialmente, eres un Maestro de la Luz.</p>
+                <div class="mt-8 border-t pt-6">
+                    <h3 class="text-xl font-bold">Próximas Misiones...</h3>
+                    <p class="mt-2 text-slate-600">Esto es solo el comienzo. En futuras aventuras, aprenderemos a hacer parpadear luces, controlar motores y usar sensores para que nuestros circuitos interactúen con el mundo real.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Check authentication on page load
+        if (sessionStorage.getItem('robotica_authenticated') !== 'true') {
+            window.location.href = 'login.html';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Navigation scroll highlighting
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('#phase-nav a');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.toggle('active', link.getAttribute('href').substring(1) === entry.target.id);
+                        });
+                    }
+                });
+            }, { rootMargin: '-50% 0px -50% 0px' });
+            sections.forEach(sec => observer.observe(sec));
+
+            // Ohm's Law Calculator
+            const ohmForm = document.getElementById('ohm-form');
+            ohmForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const sourceVoltage = parseFloat(document.getElementById('sourceVoltage').value);
+                const ledVoltage = parseFloat(document.getElementById('ledVoltage').value);
+                const ledCurrent = parseFloat(document.getElementById('ledCurrent').value);
+                const resultContainer = document.getElementById('result-container');
+                const resultValueP = document.getElementById('result-value');
+                const commercialValueP = document.getElementById('commercial-value');
+
+                let error = false;
+                if (sourceVoltage <= ledVoltage) {
+                    commercialValueP.textContent = 'El voltaje de la fuente debe ser mayor al del LED.';
+                    error = true;
+                }
+                if (ledCurrent <= 0) {
+                    commercialValueP.textContent = 'La corriente debe ser mayor a cero.';
+                    error = true;
+                }
+
+                if (error) {
+                    resultValueP.textContent = 'Error';
+                } else {
+                    const resistance = (sourceVoltage - ledVoltage) / (ledCurrent / 1000);
+                    resultValueP.textContent = `${resistance.toFixed(1)} Ω`;
+                    const standardValues = [10, 100, 120, 150, 180, 220, 270, 330, 390, 470, 560, 680, 820, 1000];
+                    const closest = standardValues.reduce((a, b) => Math.abs(b - resistance) < Math.abs(a - resistance) ? b : a);
+                    commercialValueP.textContent = `Valor comercial más cercano: ${closest} Ω`;
+                }
+                resultContainer.classList.remove('opacity-0');
+                resultContainer.classList.add('animate-pop');
+            });
+            
+            // Interactive Diagram
+            const steps = document.querySelectorAll('.step-highlight');
+            const diagramText = document.getElementById('diagram-text');
+            const nextBtn = document.getElementById('next-step');
+            const prevBtn = document.getElementById('prev-step');
+            let currentStep = 1;
+            
+            const nodes = {
+                led: document.getElementById('node-led'),
+                resLed: document.getElementById('node-res-led'),
+                resPos: document.getElementById('node-res-pos'),
+                ledNeg: document.getElementById('node-led-neg'),
+                negGnd: document.getElementById('node-neg-gnd'),
+                posRail: document.getElementById('positive-rail'),
+                negRail: document.getElementById('negative-rail')
+            };
+
+            function updateDiagram() {
+                steps.forEach((step, index) => {
+                    step.classList.toggle('opacity-50', (index + 1) !== currentStep);
+                });
+                
+                Object.values(nodes).forEach(node => node.classList.remove('circuit-node-active'));
+                diagramText.textContent = '';
+                
+                nextBtn.disabled = currentStep === 5;
+                prevBtn.disabled = currentStep === 1;
+
+                switch (currentStep) {
+                    case 1:
+                        nodes.led.classList.add('circuit-node-active');
+                        diagramText.textContent = 'Coloca el LED';
+                        break;
+                    case 2:
+                        nodes.resLed.classList.add('circuit-node-active');
+                        nodes.led.classList.add('circuit-node-active');
+                        diagramText.textContent = 'Conecta la resistencia al ánodo (+) del LED';
+                        break;
+                    case 3:
+                        nodes.resPos.classList.add('circuit-node-active');
+                        nodes.posRail.classList.add('circuit-node-active');
+                        diagramText.textContent = 'Conecta la resistencia al riel positivo';
+                        break;
+                    case 4:
+                        nodes.ledNeg.classList.add('circuit-node-active');
+                        nodes.negGnd.classList.add('circuit-node-active');
+                        nodes.negRail.classList.add('circuit-node-active');
+                        diagramText.textContent = 'Conecta el cátodo (-) del LED al riel negativo';
+                        break;
+                    case 5:
+                        nodes.posRail.classList.add('circuit-node-active');
+                        nodes.negRail.classList.add('circuit-node-active');
+                         Object.values(nodes).forEach(node => node.classList.add('circuit-node-active'));
+                        diagramText.textContent = '¡Conecta la batería y listo!';
+                        break;
+                }
+            }
+            
+            nextBtn.addEventListener('click', () => {
+                if (currentStep < 5) {
+                    currentStep++;
+                    updateDiagram();
+                }
+            });
+            
+            prevBtn.addEventListener('click', () => {
+                if (currentStep > 1) {
+                    currentStep--;
+                    updateDiagram();
+                }
+            });
+
+            updateDiagram();
+        });
+    </script>
+</body>
+</html>
